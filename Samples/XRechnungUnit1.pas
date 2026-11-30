@@ -529,6 +529,19 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'TitelPositionsgruppenExtended-ciiextended-25.xml');
   inv.Free;
 
+  //Unterpositionen ueber drei Ebenen mit negativer Differenzzeile; XRechnung CII
+  //und ZUGFeRD EN16931 kennen keine Unterpositionen
+  inv := TInvoice.Create;
+  TInvoiceTestCases.UnterpositionenMehrstufig(inv);
+  TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UBL,ValidXMLExamplesPath+'UnterpositionenMehrstufig-ubl-30x.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'UnterpositionenMehrstufig-ciiextended-25.xml');
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
+  TXRechnungInvoiceAdapter.SaveToFile(inv,PeppolBillingVersion_30,ValidXMLExamplesPath+'UnterpositionenMehrstufig-ubl-peppol.xml');
+  inv.Free;
+
   {$IFDEF USE_Valitool}
   Memo3.Clear;
 
@@ -897,6 +910,8 @@ begin
       23: TInvoiceTestCases.SammelrechnungLieferscheineJePosition(inv);
       //Titel ohne Steuer und INFORMATION-Unterposition, nur ZUGFeRD/Factur-X EXTENDED
       24: TInvoiceTestCases.TitelPositionsgruppenExtended(inv);
+      //Unterpositionen ueber drei Ebenen, nur XRechnung UBL, Peppol und ZUGFeRD/Factur-X EXTENDED
+      25: TInvoiceTestCases.UnterpositionenMehrstufig(inv);
       else ShowMessage('Hat einer was vergessen!');
     end;
 

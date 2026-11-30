@@ -223,7 +223,9 @@ und wird in EXTENDED als `GROUP` geschrieben. Eine `GROUP`-Zeile ohne
 Betrag bekommt die Summe ihrer Unterpositionen. Das gilt auch mit `{$DEFINE ZUGFeRD_Support}`, wenn
 CII über die ZUGFeRD-Bibliothek gelesen wird.
 Beispiele: `TInvoiceTestCases.TitelPositionsgruppen` und `TitelPositionsgruppenExtended`, Dateien
-`ValidXMLExamples/TitelPositionsgruppen*-*.xml`.
+`ValidXMLExamples/TitelPositionsgruppen*-*.xml`; über drei Ebenen mit negativer Differenzzeile
+`UnterpositionenMehrstufig`. Ausführlich, mit Regeln für Kalkulationen (absolute Mengen, Summen je
+Ebene, negative Werte), in [Documentation/Unterpositionen.md](Documentation/Unterpositionen.md).
 
 ## Rechnung lesen
 
@@ -268,10 +270,10 @@ in [Distribution/README.md](Distribution/README.md).
 - [Samples/](Samples/) – VCL-Demo zum Erzeugen, Validieren und Visualisieren. Die Testfälle in
   `XRechnungUnit2TestCases.pas` decken vom Minimalbeispiel bis zu Skonto, Differenzbesteuerung und
   Reverse-Charge alles ab, was die Bibliothek kann.
-- [ValidXMLExamples/](ValidXMLExamples/) – 111 aus diesen Testfällen erzeugte Rechnungen, alle gegen
+- [ValidXMLExamples/](ValidXMLExamples/) – 114 aus diesen Testfällen erzeugte Rechnungen, alle gegen
   den KoSIT-Validator geprüft (Schema, Schematron, Acceptance).
 - [Tests/FreePascal/](Tests/FreePascal/) – Schreib-Parität und Lese-Roundtrip unter FreePascal gegen
-  dieselben 111 Dateien.
+  dieselben 114 Dateien.
 - [Tests/PdfExtract/](Tests/PdfExtract/) – Test der PDF-Anhangsextraktion unter Delphi und FreePascal.
 
 ## Sicherheit und Cyber Resilience Act / Security and Cyber Resilience Act
@@ -293,6 +295,8 @@ library or the application.
 - [Kennungen der Parteien (BT-29 / BT-46)](Documentation/Parteikennungen-BT-29-BT-46.md) – wann eine
   Kreditor-Nummer und wann eine GLN geschrieben wird, und warum in UBL nur eine von beiden ankommt.
   **Enthält einen Migrationshinweis für Anwendungen bis Version 3.0.2.7.**
+- [Unterpositionen](Documentation/Unterpositionen.md) – welche Formate sie kennen, mehrere Ebenen,
+  Summenregeln, negative Werte und Abschläge, Unterschiede zwischen den Versionen.
 - [Optionaler ZUGFeRD-Lesepfad](Documentation/ZUGFeRD-Support.md) – Anbindung von
   [ZUGFeRD-for-Delphi](https://github.com/LandrixSoftware/ZUGFeRD-for-Delphi) über den Schalter
   `ZUGFeRD_Support`, um an Profil-Inhalte jenseits des XRechnungs-Modells zu kommen.

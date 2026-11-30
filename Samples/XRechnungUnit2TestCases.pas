@@ -59,6 +59,7 @@ type
     class procedure Differenzbesteuerung(inv : TInvoice);
     class procedure TitelPositionsgruppen(inv : TInvoice);
     class procedure TitelPositionsgruppenExtended(inv : TInvoice); //nur ZUGFeRD/Factur-X EXTENDED
+    class procedure UnterpositionenMehrstufig(inv : TInvoice); //XRechnung UBL, Peppol und ZUGFeRD/Factur-X EXTENDED
     class procedure MinimalbeispielB2BOhneLeitwegID(inv : TInvoice);
     class procedure Rechnungskorrektur(inv : TInvoice);
     class procedure Gutschrift(inv : TInvoice);
@@ -2478,6 +2479,91 @@ begin
     NetPriceAmount := 50; //Netto-Einzelpreis
     LineAmount := 50;
   end;
+end;
+
+class procedure TInvoiceTestCases.UnterpositionenMehrstufig(inv: TInvoice);
+var
+  pos1,modul : TInvoiceLine;
+
+  //Legt eine Position mit Menge, Einzelpreis und Betrag an. Negative Preise sind
+  //verboten (BR-27/BR-28), ein Abschlag wird deshalb als negative Menge mit
+  //positivem Preis geschrieben, der Positionsbetrag (BT-131) ist dann negativ.
+  function AddLine(_Lines : TInvoiceLines; const _ID,_Name,_ArtNr : String;
+    _Quantity : double; _Price,_Amount : Currency) : TInvoiceLine;
+  var
+    suc : Boolean;
+  begin
+    Result := _Lines.AddInvoiceLine;
+    Result.ID := _ID;
+    Result.Name := _Name;
+    Result.SellersItemIdentification := _ArtNr;
+    Result.Quantity := _Quantity;
+    Result.UnitCode := TInvoiceUnitCodeHelper.MapUnitOfMeasure('Stk',suc);
+    Result.TaxPercent := 19.0;
+    Result.TaxCategory := TInvoiceDutyTaxFeeCategoryCode.idtfcc_S_StandardRate;
+    Result.GrossPriceAmount := _Price;
+    Result.NetPriceAmount := _Price;
+    Result.LineAmount := _Amount;
+  end;
+
+begin
+  //Unterpositionen ueber drei Ebenen (Position, Modul, Modulbestandteil), wie sie
+  //eine Kalkulation mit Artikelmodulen erzeugt. Moeglich in XRechnung UBL
+  //(Extension), Peppol und ZUGFeRD/Factur-X EXTENDED.
+  //- Jede Ebene traegt ihre eigene, absolute Menge: Modul 01.02 hat die Menge 2,
+  //  seine Bestandteile stehen deshalb mit doppelter Menge darunter.
+  //- Der Betrag jeder Oberposition ist die Summe ihrer direkten Unterpositionen
+  //  (BR-FXEXT-08 je Ebene).
+  //- Die Kalkulationsdifferenz zum Katalogpreis ist eine eigene Unterposition mit
+  //  negativer Menge und positivem Preis.
+  //- Positionsnummern sind rechnungsweit eindeutig, weil CII die Oberposition ueber
+  //  ihre Nummer referenziert (BT-X-304).
+  TitelPositionsgruppen(inv);
+  inv.InvoiceLines.Clear;
+  inv.TaxAmountSubtotals.Clear;
+
+  pos1 := AddLine(inv.InvoiceLines,'01','Waschrinne','',1,5838.10,5838.10);
+
+  modul := AddLine(pos1.SubInvoiceLines,'01.01','Modul Waschrinne','999',1,1912.80,1912.80);
+  AddLine(modul.SubInvoiceLines,'01.01.01','Einfachkante','C-K01-3',1,1255.70,1255.70);
+  AddLine(modul.SubInvoiceLines,'01.01.02','Schuerze buendig','C-WTS0000-3',1,556.95,556.95);
+  AddLine(modul.SubInvoiceLines,'01.01.03','Waschbecken','C-FIVE0800-3',1,2429.05,2429.05);
+  AddLine(modul.SubInvoiceLines,'01.01.04','Unterbau','FI00861',1,0,0);
+  AddLine(modul.SubInvoiceLines,'01.01.05','Bohrung','SE00100',2,22.00,44.00);
+  AddLine(modul.SubInvoiceLines,'01.01.06','Kalkulationsdifferenz zum Katalogpreis','',-1,2372.90,-2372.90);
+
+  modul := AddLine(pos1.SubInvoiceLines,'01.02','Modul Waschrinne','999',2,1912.80,3825.60);
+  AddLine(modul.SubInvoiceLines,'01.02.01','Einfachkante','C-K01-3',2,1255.70,2511.40);
+  AddLine(modul.SubInvoiceLines,'01.02.02','Schuerze buendig','C-WTS0000-3',2,556.95,1113.90);
+  AddLine(modul.SubInvoiceLines,'01.02.03','Waschbecken','C-FIVE0800-3',2,2429.05,4858.10);
+  AddLine(modul.SubInvoiceLines,'01.02.04','Unterbau','FI00861',2,0,0);
+  AddLine(modul.SubInvoiceLines,'01.02.05','Bohrung','SE00100',4,22.00,88.00);
+  AddLine(modul.SubInvoiceLines,'01.02.06','Kalkulationsdifferenz zum Katalogpreis','',-2,2372.90,-4745.80);
+
+  AddLine(pos1.SubInvoiceLines,'01.03','Konsole verzinkt 400 mm','0016039-0',3,12.50,37.50);
+  AddLine(pos1.SubInvoiceLines,'01.04','Konsole verzinkt 550 mm','0016041-0',3,14.80,44.40);
+  AddLine(pos1.SubInvoiceLines,'01.05','Aluwinkel','0016049-0',2,8.90,17.80);
+
+  AddLine(inv.InvoiceLines,'02','Verpackung/Transport','VERSAND40',1,150.00,150.00);
+
+  //UBL zaehlt die Oberpositionen der obersten Ebene, CII EXTENDED die DETAIL-Positionen,
+  //beides ergibt 5838,10 + 150,00
+  inv.TaxAmountTotal := 1137.74; //Summe der gesamten MwSt
+  with inv.TaxAmountSubtotals.AddTaxAmount do
+  begin
+    TaxPercent := 19.0;
+    TaxCategory := TInvoiceDutyTaxFeeCategoryCode.idtfcc_S_StandardRate;
+    TaxableAmount := 5988.10;
+    TaxAmount := 1137.74;
+  end;
+
+  inv.LineAmount := 5988.10;         //Summe
+  inv.TaxExclusiveAmount := 5988.10; //Summe ohne MwSt
+  inv.TaxInclusiveAmount := 7125.84; //Summe inkl MwSt
+  inv.AllowanceTotalAmount := 0; //Abzuege
+  inv.ChargeTotalAmount := 0; //Zuschlaege
+  inv.PrepaidAmount := 0; //Anzahlungen
+  inv.PayableAmount := 7125.84;      //Summe Zahlbar MwSt
 end;
 
 class procedure TInvoiceTestCases.VierNachkommastellen(inv: TInvoice);

@@ -245,7 +245,8 @@ object Form1: TForm1
       'BT-29/46 Kennung+GLN'
       'Basismenge 0.001'
       'Sammelrechnung (nur EXTENDED)'
-      'Titel/Positionsgr. (nur EXTENDED)')
+      'Titel/Positionsgr. (nur EXTENDED)'
+      'Unterpositionen mehrstufig')
     TabOrder = 15
   end
   object cbValidateWithJava: TCheckBox

@@ -64,27 +64,27 @@ var
     nodes : IXMLDOMNodeList;
     i : Integer;
   begin
-    _Invoiceline.ID := TXRechnungXMLHelper.SelectNodeText(_Node,'.//cbc:ID');
-    _Invoiceline.Note := TXRechnungXMLHelper.SelectNodeText(_Node,'.//cbc:Note');
-    if TXRechnungXMLHelper.SelectNode(_Node,'.//cbc:InvoicedQuantity',node) then
+    _Invoiceline.ID := TXRechnungXMLHelper.SelectNodeText(_Node,'cbc:ID');
+    _Invoiceline.Note := TXRechnungXMLHelper.SelectNodeText(_Node,'cbc:Note');
+    if TXRechnungXMLHelper.SelectNode(_Node,'cbc:InvoicedQuantity',node) then
     begin
       _Invoiceline.UnitCode := TXRechnungHelper.InvoiceUnitCodeFromStr(TXRechnungXMLHelper.SelectAttributeText(node,'unitCode'));
       _Invoiceline.Quantity := TXRechnungHelper.QuantityFromStr(node.text);
     end;
-    if TXRechnungXMLHelper.SelectNode(_Node,'.//cbc:CreditedQuantity',node) then
+    if TXRechnungXMLHelper.SelectNode(_Node,'cbc:CreditedQuantity',node) then
     begin
       _Invoiceline.UnitCode := TXRechnungHelper.InvoiceUnitCodeFromStr(TXRechnungXMLHelper.SelectAttributeText(node,'unitCode'));
       _Invoiceline.Quantity := TXRechnungHelper.QuantityFromStr(node.text);
     end;
-    if TXRechnungXMLHelper.SelectNode(_Node,'.//cbc:LineExtensionAmount',node) then
+    if TXRechnungXMLHelper.SelectNode(_Node,'cbc:LineExtensionAmount',node) then
       _Invoiceline.LineAmount := TXRechnungHelper.AmountFromStr(node.text);
-    _InvoiceLine.BuyerAccountingReference := TXRechnungXMLHelper.SelectNodeText(_Node, './/cbc:AccountingCost');
-    if TXRechnungXMLHelper.SelectNode(_Node,'.//cac:InvoicePeriod',node) then
+    _InvoiceLine.BuyerAccountingReference := TXRechnungXMLHelper.SelectNodeText(_Node, 'cbc:AccountingCost');
+    if TXRechnungXMLHelper.SelectNode(_Node,'cac:InvoicePeriod',node) then
     begin
       _Invoiceline.InvoiceLinePeriodStartDate := TXRechnungHelper.DateFromStrUBLFormat(TXRechnungXMLHelper.SelectNodeText(node,'.//cbc:StartDate'));
       _Invoiceline.InvoiceLinePeriodEndDate := TXRechnungHelper.DateFromStrUBLFormat(TXRechnungXMLHelper.SelectNodeText(node,'.//cbc:EndDate'));
     end;
-    _InvoiceLine.OrderLineReference := TXRechnungXMLHelper.SelectNodeText(_Node, './/cac:OrderLineReference/cbc:LineID');
+    _InvoiceLine.OrderLineReference := TXRechnungXMLHelper.SelectNodeText(_Node, 'cac:OrderLineReference/cbc:LineID');
     //BT-128 : nur die Referenz mit dem Code 130 ist die Objektkennung
     if TXRechnungXMLHelper.SelectNodes(_Node,'cac:DocumentReference',nodes) then
     for i := 0 to nodes.length-1 do
@@ -117,7 +117,7 @@ var
       if TXRechnungXMLHelper.SelectNode(nodes.item[i],'.//cbc:BaseAmount',node) then
         BaseAmount := TXRechnungHelper.AmountFromStr(node.text);
     end;
-    if TXRechnungXMLHelper.SelectNode(_Node,'.//cac:Item',node) then
+    if TXRechnungXMLHelper.SelectNode(_Node,'cac:Item',node) then
     begin
       _Invoiceline.Description := TXRechnungXMLHelper.SelectNodeText(node,'.//cbc:Description');
       _Invoiceline.Name := TXRechnungXMLHelper.SelectNodeText(node,'.//cbc:Name');
@@ -146,18 +146,18 @@ var
       end;
       //VAT := TXRechnungXMLHelper.SelectNodeText(node,'.//cac:TaxScheme/cbc:ID');
     end;
-    _Invoiceline.NetPriceAmount := TXRechnungHelper.UnitPriceAmountFromStr(TXRechnungXMLHelper.SelectNodeText(_Node,'.//cac:Price/cbc:PriceAmount'));
-    if TXRechnungXMLHelper.SelectNode(_Node,'.//cac:Price/cbc:BaseQuantity',node) then
+    _Invoiceline.NetPriceAmount := TXRechnungHelper.UnitPriceAmountFromStr(TXRechnungXMLHelper.SelectNodeText(_Node,'cac:Price/cbc:PriceAmount'));
+    if TXRechnungXMLHelper.SelectNode(_Node,'cac:Price/cbc:BaseQuantity',node) then
     begin
       _Invoiceline.BaseQuantityUnitCode := TXRechnungHelper.InvoiceUnitCodeFromStr(TXRechnungXMLHelper.SelectAttributeText(node,'unitCode'));
       _Invoiceline.BaseQuantity := TXRechnungHelper.FloatFromStr(node.text);
     end;
-    if TXRechnungXMLHelper.SelectNode(_Node,'.//cac:Price/cac:AllowanceCharge',node) then
+    if TXRechnungXMLHelper.SelectNode(_Node,'cac:Price/cac:AllowanceCharge',node) then
     begin
       _Invoiceline.GrossPriceAmount := TXRechnungHelper.UnitPriceAmountFromStr(TXRechnungXMLHelper.SelectNodeText(node,'.//cbc:BaseAmount'));
       _Invoiceline.DiscountOnTheGrossPrice := TXRechnungHelper.UnitPriceAmountFromStr(TXRechnungXMLHelper.SelectNodeText(node,'.//cbc:Amount'));
     end;
-    if TXRechnungXMLHelper.SelectNodes(_Node,'.//cac:SubInvoiceLine',nodes) then
+    if TXRechnungXMLHelper.SelectNodes(_Node,'cac:SubInvoiceLine',nodes) then
     for i := 0 to nodes.length-1 do
       InternalReadInvoiceLine(_InvoiceLine.SubInvoiceLines.AddInvoiceLine,nodes.item[i]);
   end;

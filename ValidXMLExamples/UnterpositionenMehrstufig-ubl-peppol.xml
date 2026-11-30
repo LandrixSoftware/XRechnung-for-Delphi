@@ -1,0 +1,588 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ubl:Invoice xmlns:ubl="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+  <cbc:ID>R2020-0815</cbc:ID>
+  <cbc:IssueDate>2026-08-30</cbc:IssueDate>
+  <cbc:DueDate>2026-09-29</cbc:DueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:Note>#REG#Geschaeftsfuehrer Herr Meier - HRB 789</cbc:Note>
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cbc:BuyerReference>991-01484-64</cbc:BuyerReference>
+  <cac:InvoicePeriod>
+    <cbc:StartDate>2026-07-31</cbc:StartDate>
+    <cbc:EndDate>2026-08-29</cbc:EndDate>
+  </cac:InvoicePeriod>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0088">9482348239847239874</cbc:EndpointID>
+      <cac:PostalAddress>
+        <cbc:StreetName>Verkaeuferstrasse 1</cbc:StreetName>
+        <cbc:CityName>Verkaeuferstadt</cbc:CityName>
+        <cbc:PostalZone>01234</cbc:PostalZone>
+        <cac:Country>
+          <cbc:IdentificationCode>DE</cbc:IdentificationCode>
+        </cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyTaxScheme>
+        <cbc:CompanyID>DE123456788</cbc:CompanyID>
+        <cac:TaxScheme>
+          <cbc:ID>VAT</cbc:ID>
+        </cac:TaxScheme>
+      </cac:PartyTaxScheme>
+      <cac:PartyTaxScheme>
+        <cbc:CompanyID>222/111/4444</cbc:CompanyID>
+        <cac:TaxScheme>
+          <cbc:ID>FC</cbc:ID>
+        </cac:TaxScheme>
+      </cac:PartyTaxScheme>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>Verkaeufername</cbc:RegistrationName>
+      </cac:PartyLegalEntity>
+      <cac:Contact>
+        <cbc:Name>Meier</cbc:Name>
+        <cbc:Telephone>030 0815</cbc:Telephone>
+        <cbc:ElectronicMail>meier@company.com</cbc:ElectronicMail>
+      </cac:Contact>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0002">FR23342</cbc:EndpointID>
+      <cac:PostalAddress>
+        <cbc:StreetName>Kaeuferstrasse 1</cbc:StreetName>
+        <cbc:CityName>Kaeuferstadt</cbc:CityName>
+        <cbc:PostalZone>05678</cbc:PostalZone>
+        <cac:Country>
+          <cbc:IdentificationCode>DE</cbc:IdentificationCode>
+        </cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyTaxScheme>
+        <cbc:CompanyID>DE123456788</cbc:CompanyID>
+        <cac:TaxScheme>
+          <cbc:ID>VAT</cbc:ID>
+        </cac:TaxScheme>
+      </cac:PartyTaxScheme>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>Kaeufername</cbc:RegistrationName>
+        <cbc:CompanyID>HRB 456</cbc:CompanyID>
+      </cac:PartyLegalEntity>
+      <cac:Contact>
+        <cbc:Name>Mueller</cbc:Name>
+        <cbc:Telephone>030 1508</cbc:Telephone>
+        <cbc:ElectronicMail>mueller@kunde.de</cbc:ElectronicMail>
+      </cac:Contact>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  <cac:Delivery>
+    <cbc:ActualDeliveryDate>2026-08-29</cbc:ActualDeliveryDate>
+  </cac:Delivery>
+  <cac:PaymentMeans>
+    <cbc:PaymentMeansCode>58</cbc:PaymentMeansCode>
+    <cbc:PaymentID>Verwendungszweck der Ueberweisung...R2020-0815</cbc:PaymentID>
+    <cac:PayeeFinancialAccount>
+      <cbc:ID>DE75512108001245126199</cbc:ID>
+      <cbc:Name>Fa. XY</cbc:Name>
+    </cac:PayeeFinancialAccount>
+  </cac:PaymentMeans>
+  <cac:PaymentTerms>
+    <cbc:Note>Zahlbar bis zum 29.09.2026 ohne Abzug.</cbc:Note>
+  </cac:PaymentTerms>
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="EUR">1137.74</cbc:TaxAmount>
+    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="EUR">5988.10</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="EUR">1137.74</cbc:TaxAmount>
+      <cac:TaxCategory>
+        <cbc:ID>S</cbc:ID>
+        <cbc:Percent>19.00</cbc:Percent>
+        <cac:TaxScheme>
+          <cbc:ID>VAT</cbc:ID>
+        </cac:TaxScheme>
+      </cac:TaxCategory>
+    </cac:TaxSubtotal>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="EUR">5988.10</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="EUR">5988.10</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="EUR">7125.84</cbc:TaxInclusiveAmount>
+    <cbc:AllowanceTotalAmount currencyID="EUR">0.00</cbc:AllowanceTotalAmount>
+    <cbc:ChargeTotalAmount currencyID="EUR">0.00</cbc:ChargeTotalAmount>
+    <cbc:PayableAmount currencyID="EUR">7125.84</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:InvoiceLine>
+    <cbc:ID>01</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="H87">1.0000</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">5838.10</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Waschrinne</cbc:Name>
+      <cac:ClassifiedTaxCategory>
+        <cbc:ID>S</cbc:ID>
+        <cbc:Percent>19.00</cbc:Percent>
+        <cac:TaxScheme>
+          <cbc:ID>VAT</cbc:ID>
+        </cac:TaxScheme>
+      </cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="EUR">5838.10</cbc:PriceAmount>
+      <cac:AllowanceCharge>
+        <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+        <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+        <cbc:BaseAmount currencyID="EUR">5838.10</cbc:BaseAmount>
+      </cac:AllowanceCharge>
+    </cac:Price>
+    <cac:SubInvoiceLine>
+      <cbc:ID>01.01</cbc:ID>
+      <cbc:InvoicedQuantity unitCode="H87">1.0000</cbc:InvoicedQuantity>
+      <cbc:LineExtensionAmount currencyID="EUR">1912.80</cbc:LineExtensionAmount>
+      <cac:Item>
+        <cbc:Name>Modul Waschrinne</cbc:Name>
+        <cac:SellersItemIdentification>
+          <cbc:ID>999</cbc:ID>
+        </cac:SellersItemIdentification>
+        <cac:ClassifiedTaxCategory>
+          <cbc:ID>S</cbc:ID>
+          <cbc:Percent>19.00</cbc:Percent>
+          <cac:TaxScheme>
+            <cbc:ID>VAT</cbc:ID>
+          </cac:TaxScheme>
+        </cac:ClassifiedTaxCategory>
+      </cac:Item>
+      <cac:Price>
+        <cbc:PriceAmount currencyID="EUR">1912.80</cbc:PriceAmount>
+        <cac:AllowanceCharge>
+          <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+          <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+          <cbc:BaseAmount currencyID="EUR">1912.80</cbc:BaseAmount>
+        </cac:AllowanceCharge>
+      </cac:Price>
+      <cac:SubInvoiceLine>
+        <cbc:ID>01.01.01</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="H87">1.0000</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">1255.70</cbc:LineExtensionAmount>
+        <cac:Item>
+          <cbc:Name>Einfachkante</cbc:Name>
+          <cac:SellersItemIdentification>
+            <cbc:ID>C-K01-3</cbc:ID>
+          </cac:SellersItemIdentification>
+          <cac:ClassifiedTaxCategory>
+            <cbc:ID>S</cbc:ID>
+            <cbc:Percent>19.00</cbc:Percent>
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID>
+            </cac:TaxScheme>
+          </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+          <cbc:PriceAmount currencyID="EUR">1255.70</cbc:PriceAmount>
+          <cac:AllowanceCharge>
+            <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+            <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+            <cbc:BaseAmount currencyID="EUR">1255.70</cbc:BaseAmount>
+          </cac:AllowanceCharge>
+        </cac:Price>
+      </cac:SubInvoiceLine>
+      <cac:SubInvoiceLine>
+        <cbc:ID>01.01.02</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="H87">1.0000</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">556.95</cbc:LineExtensionAmount>
+        <cac:Item>
+          <cbc:Name>Schuerze buendig</cbc:Name>
+          <cac:SellersItemIdentification>
+            <cbc:ID>C-WTS0000-3</cbc:ID>
+          </cac:SellersItemIdentification>
+          <cac:ClassifiedTaxCategory>
+            <cbc:ID>S</cbc:ID>
+            <cbc:Percent>19.00</cbc:Percent>
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID>
+            </cac:TaxScheme>
+          </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+          <cbc:PriceAmount currencyID="EUR">556.95</cbc:PriceAmount>
+          <cac:AllowanceCharge>
+            <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+            <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+            <cbc:BaseAmount currencyID="EUR">556.95</cbc:BaseAmount>
+          </cac:AllowanceCharge>
+        </cac:Price>
+      </cac:SubInvoiceLine>
+      <cac:SubInvoiceLine>
+        <cbc:ID>01.01.03</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="H87">1.0000</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">2429.05</cbc:LineExtensionAmount>
+        <cac:Item>
+          <cbc:Name>Waschbecken</cbc:Name>
+          <cac:SellersItemIdentification>
+            <cbc:ID>C-FIVE0800-3</cbc:ID>
+          </cac:SellersItemIdentification>
+          <cac:ClassifiedTaxCategory>
+            <cbc:ID>S</cbc:ID>
+            <cbc:Percent>19.00</cbc:Percent>
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID>
+            </cac:TaxScheme>
+          </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+          <cbc:PriceAmount currencyID="EUR">2429.05</cbc:PriceAmount>
+          <cac:AllowanceCharge>
+            <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+            <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+            <cbc:BaseAmount currencyID="EUR">2429.05</cbc:BaseAmount>
+          </cac:AllowanceCharge>
+        </cac:Price>
+      </cac:SubInvoiceLine>
+      <cac:SubInvoiceLine>
+        <cbc:ID>01.01.04</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="H87">1.0000</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">0.00</cbc:LineExtensionAmount>
+        <cac:Item>
+          <cbc:Name>Unterbau</cbc:Name>
+          <cac:SellersItemIdentification>
+            <cbc:ID>FI00861</cbc:ID>
+          </cac:SellersItemIdentification>
+          <cac:ClassifiedTaxCategory>
+            <cbc:ID>S</cbc:ID>
+            <cbc:Percent>19.00</cbc:Percent>
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID>
+            </cac:TaxScheme>
+          </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+          <cbc:PriceAmount currencyID="EUR">0.00</cbc:PriceAmount>
+        </cac:Price>
+      </cac:SubInvoiceLine>
+      <cac:SubInvoiceLine>
+        <cbc:ID>01.01.05</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="H87">2.0000</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">44.00</cbc:LineExtensionAmount>
+        <cac:Item>
+          <cbc:Name>Bohrung</cbc:Name>
+          <cac:SellersItemIdentification>
+            <cbc:ID>SE00100</cbc:ID>
+          </cac:SellersItemIdentification>
+          <cac:ClassifiedTaxCategory>
+            <cbc:ID>S</cbc:ID>
+            <cbc:Percent>19.00</cbc:Percent>
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID>
+            </cac:TaxScheme>
+          </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+          <cbc:PriceAmount currencyID="EUR">22.00</cbc:PriceAmount>
+          <cac:AllowanceCharge>
+            <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+            <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+            <cbc:BaseAmount currencyID="EUR">22.00</cbc:BaseAmount>
+          </cac:AllowanceCharge>
+        </cac:Price>
+      </cac:SubInvoiceLine>
+      <cac:SubInvoiceLine>
+        <cbc:ID>01.01.06</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="H87">-1.0000</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">-2372.90</cbc:LineExtensionAmount>
+        <cac:Item>
+          <cbc:Name>Kalkulationsdifferenz zum Katalogpreis</cbc:Name>
+          <cac:ClassifiedTaxCategory>
+            <cbc:ID>S</cbc:ID>
+            <cbc:Percent>19.00</cbc:Percent>
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID>
+            </cac:TaxScheme>
+          </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+          <cbc:PriceAmount currencyID="EUR">2372.90</cbc:PriceAmount>
+          <cac:AllowanceCharge>
+            <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+            <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+            <cbc:BaseAmount currencyID="EUR">2372.90</cbc:BaseAmount>
+          </cac:AllowanceCharge>
+        </cac:Price>
+      </cac:SubInvoiceLine>
+    </cac:SubInvoiceLine>
+    <cac:SubInvoiceLine>
+      <cbc:ID>01.02</cbc:ID>
+      <cbc:InvoicedQuantity unitCode="H87">2.0000</cbc:InvoicedQuantity>
+      <cbc:LineExtensionAmount currencyID="EUR">3825.60</cbc:LineExtensionAmount>
+      <cac:Item>
+        <cbc:Name>Modul Waschrinne</cbc:Name>
+        <cac:SellersItemIdentification>
+          <cbc:ID>999</cbc:ID>
+        </cac:SellersItemIdentification>
+        <cac:ClassifiedTaxCategory>
+          <cbc:ID>S</cbc:ID>
+          <cbc:Percent>19.00</cbc:Percent>
+          <cac:TaxScheme>
+            <cbc:ID>VAT</cbc:ID>
+          </cac:TaxScheme>
+        </cac:ClassifiedTaxCategory>
+      </cac:Item>
+      <cac:Price>
+        <cbc:PriceAmount currencyID="EUR">1912.80</cbc:PriceAmount>
+        <cac:AllowanceCharge>
+          <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+          <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+          <cbc:BaseAmount currencyID="EUR">1912.80</cbc:BaseAmount>
+        </cac:AllowanceCharge>
+      </cac:Price>
+      <cac:SubInvoiceLine>
+        <cbc:ID>01.02.01</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="H87">2.0000</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">2511.40</cbc:LineExtensionAmount>
+        <cac:Item>
+          <cbc:Name>Einfachkante</cbc:Name>
+          <cac:SellersItemIdentification>
+            <cbc:ID>C-K01-3</cbc:ID>
+          </cac:SellersItemIdentification>
+          <cac:ClassifiedTaxCategory>
+            <cbc:ID>S</cbc:ID>
+            <cbc:Percent>19.00</cbc:Percent>
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID>
+            </cac:TaxScheme>
+          </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+          <cbc:PriceAmount currencyID="EUR">1255.70</cbc:PriceAmount>
+          <cac:AllowanceCharge>
+            <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+            <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+            <cbc:BaseAmount currencyID="EUR">1255.70</cbc:BaseAmount>
+          </cac:AllowanceCharge>
+        </cac:Price>
+      </cac:SubInvoiceLine>
+      <cac:SubInvoiceLine>
+        <cbc:ID>01.02.02</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="H87">2.0000</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">1113.90</cbc:LineExtensionAmount>
+        <cac:Item>
+          <cbc:Name>Schuerze buendig</cbc:Name>
+          <cac:SellersItemIdentification>
+            <cbc:ID>C-WTS0000-3</cbc:ID>
+          </cac:SellersItemIdentification>
+          <cac:ClassifiedTaxCategory>
+            <cbc:ID>S</cbc:ID>
+            <cbc:Percent>19.00</cbc:Percent>
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID>
+            </cac:TaxScheme>
+          </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+          <cbc:PriceAmount currencyID="EUR">556.95</cbc:PriceAmount>
+          <cac:AllowanceCharge>
+            <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+            <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+            <cbc:BaseAmount currencyID="EUR">556.95</cbc:BaseAmount>
+          </cac:AllowanceCharge>
+        </cac:Price>
+      </cac:SubInvoiceLine>
+      <cac:SubInvoiceLine>
+        <cbc:ID>01.02.03</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="H87">2.0000</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">4858.10</cbc:LineExtensionAmount>
+        <cac:Item>
+          <cbc:Name>Waschbecken</cbc:Name>
+          <cac:SellersItemIdentification>
+            <cbc:ID>C-FIVE0800-3</cbc:ID>
+          </cac:SellersItemIdentification>
+          <cac:ClassifiedTaxCategory>
+            <cbc:ID>S</cbc:ID>
+            <cbc:Percent>19.00</cbc:Percent>
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID>
+            </cac:TaxScheme>
+          </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+          <cbc:PriceAmount currencyID="EUR">2429.05</cbc:PriceAmount>
+          <cac:AllowanceCharge>
+            <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+            <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+            <cbc:BaseAmount currencyID="EUR">2429.05</cbc:BaseAmount>
+          </cac:AllowanceCharge>
+        </cac:Price>
+      </cac:SubInvoiceLine>
+      <cac:SubInvoiceLine>
+        <cbc:ID>01.02.04</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="H87">2.0000</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">0.00</cbc:LineExtensionAmount>
+        <cac:Item>
+          <cbc:Name>Unterbau</cbc:Name>
+          <cac:SellersItemIdentification>
+            <cbc:ID>FI00861</cbc:ID>
+          </cac:SellersItemIdentification>
+          <cac:ClassifiedTaxCategory>
+            <cbc:ID>S</cbc:ID>
+            <cbc:Percent>19.00</cbc:Percent>
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID>
+            </cac:TaxScheme>
+          </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+          <cbc:PriceAmount currencyID="EUR">0.00</cbc:PriceAmount>
+        </cac:Price>
+      </cac:SubInvoiceLine>
+      <cac:SubInvoiceLine>
+        <cbc:ID>01.02.05</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="H87">4.0000</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">88.00</cbc:LineExtensionAmount>
+        <cac:Item>
+          <cbc:Name>Bohrung</cbc:Name>
+          <cac:SellersItemIdentification>
+            <cbc:ID>SE00100</cbc:ID>
+          </cac:SellersItemIdentification>
+          <cac:ClassifiedTaxCategory>
+            <cbc:ID>S</cbc:ID>
+            <cbc:Percent>19.00</cbc:Percent>
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID>
+            </cac:TaxScheme>
+          </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+          <cbc:PriceAmount currencyID="EUR">22.00</cbc:PriceAmount>
+          <cac:AllowanceCharge>
+            <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+            <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+            <cbc:BaseAmount currencyID="EUR">22.00</cbc:BaseAmount>
+          </cac:AllowanceCharge>
+        </cac:Price>
+      </cac:SubInvoiceLine>
+      <cac:SubInvoiceLine>
+        <cbc:ID>01.02.06</cbc:ID>
+        <cbc:InvoicedQuantity unitCode="H87">-2.0000</cbc:InvoicedQuantity>
+        <cbc:LineExtensionAmount currencyID="EUR">-4745.80</cbc:LineExtensionAmount>
+        <cac:Item>
+          <cbc:Name>Kalkulationsdifferenz zum Katalogpreis</cbc:Name>
+          <cac:ClassifiedTaxCategory>
+            <cbc:ID>S</cbc:ID>
+            <cbc:Percent>19.00</cbc:Percent>
+            <cac:TaxScheme>
+              <cbc:ID>VAT</cbc:ID>
+            </cac:TaxScheme>
+          </cac:ClassifiedTaxCategory>
+        </cac:Item>
+        <cac:Price>
+          <cbc:PriceAmount currencyID="EUR">2372.90</cbc:PriceAmount>
+          <cac:AllowanceCharge>
+            <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+            <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+            <cbc:BaseAmount currencyID="EUR">2372.90</cbc:BaseAmount>
+          </cac:AllowanceCharge>
+        </cac:Price>
+      </cac:SubInvoiceLine>
+    </cac:SubInvoiceLine>
+    <cac:SubInvoiceLine>
+      <cbc:ID>01.03</cbc:ID>
+      <cbc:InvoicedQuantity unitCode="H87">3.0000</cbc:InvoicedQuantity>
+      <cbc:LineExtensionAmount currencyID="EUR">37.50</cbc:LineExtensionAmount>
+      <cac:Item>
+        <cbc:Name>Konsole verzinkt 400 mm</cbc:Name>
+        <cac:SellersItemIdentification>
+          <cbc:ID>0016039-0</cbc:ID>
+        </cac:SellersItemIdentification>
+        <cac:ClassifiedTaxCategory>
+          <cbc:ID>S</cbc:ID>
+          <cbc:Percent>19.00</cbc:Percent>
+          <cac:TaxScheme>
+            <cbc:ID>VAT</cbc:ID>
+          </cac:TaxScheme>
+        </cac:ClassifiedTaxCategory>
+      </cac:Item>
+      <cac:Price>
+        <cbc:PriceAmount currencyID="EUR">12.50</cbc:PriceAmount>
+        <cac:AllowanceCharge>
+          <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+          <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+          <cbc:BaseAmount currencyID="EUR">12.50</cbc:BaseAmount>
+        </cac:AllowanceCharge>
+      </cac:Price>
+    </cac:SubInvoiceLine>
+    <cac:SubInvoiceLine>
+      <cbc:ID>01.04</cbc:ID>
+      <cbc:InvoicedQuantity unitCode="H87">3.0000</cbc:InvoicedQuantity>
+      <cbc:LineExtensionAmount currencyID="EUR">44.40</cbc:LineExtensionAmount>
+      <cac:Item>
+        <cbc:Name>Konsole verzinkt 550 mm</cbc:Name>
+        <cac:SellersItemIdentification>
+          <cbc:ID>0016041-0</cbc:ID>
+        </cac:SellersItemIdentification>
+        <cac:ClassifiedTaxCategory>
+          <cbc:ID>S</cbc:ID>
+          <cbc:Percent>19.00</cbc:Percent>
+          <cac:TaxScheme>
+            <cbc:ID>VAT</cbc:ID>
+          </cac:TaxScheme>
+        </cac:ClassifiedTaxCategory>
+      </cac:Item>
+      <cac:Price>
+        <cbc:PriceAmount currencyID="EUR">14.80</cbc:PriceAmount>
+        <cac:AllowanceCharge>
+          <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+          <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+          <cbc:BaseAmount currencyID="EUR">14.80</cbc:BaseAmount>
+        </cac:AllowanceCharge>
+      </cac:Price>
+    </cac:SubInvoiceLine>
+    <cac:SubInvoiceLine>
+      <cbc:ID>01.05</cbc:ID>
+      <cbc:InvoicedQuantity unitCode="H87">2.0000</cbc:InvoicedQuantity>
+      <cbc:LineExtensionAmount currencyID="EUR">17.80</cbc:LineExtensionAmount>
+      <cac:Item>
+        <cbc:Name>Aluwinkel</cbc:Name>
+        <cac:SellersItemIdentification>
+          <cbc:ID>0016049-0</cbc:ID>
+        </cac:SellersItemIdentification>
+        <cac:ClassifiedTaxCategory>
+          <cbc:ID>S</cbc:ID>
+          <cbc:Percent>19.00</cbc:Percent>
+          <cac:TaxScheme>
+            <cbc:ID>VAT</cbc:ID>
+          </cac:TaxScheme>
+        </cac:ClassifiedTaxCategory>
+      </cac:Item>
+      <cac:Price>
+        <cbc:PriceAmount currencyID="EUR">8.90</cbc:PriceAmount>
+        <cac:AllowanceCharge>
+          <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+          <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+          <cbc:BaseAmount currencyID="EUR">8.90</cbc:BaseAmount>
+        </cac:AllowanceCharge>
+      </cac:Price>
+    </cac:SubInvoiceLine>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>02</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="H87">1.0000</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="EUR">150.00</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Verpackung/Transport</cbc:Name>
+      <cac:SellersItemIdentification>
+        <cbc:ID>VERSAND40</cbc:ID>
+      </cac:SellersItemIdentification>
+      <cac:ClassifiedTaxCategory>
+        <cbc:ID>S</cbc:ID>
+        <cbc:Percent>19.00</cbc:Percent>
+        <cac:TaxScheme>
+          <cbc:ID>VAT</cbc:ID>
+        </cac:TaxScheme>
+      </cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price>
+      <cbc:PriceAmount currencyID="EUR">150.00</cbc:PriceAmount>
+      <cac:AllowanceCharge>
+        <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
+        <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
+        <cbc:BaseAmount currencyID="EUR">150.00</cbc:BaseAmount>
+      </cac:AllowanceCharge>
+    </cac:Price>
+  </cac:InvoiceLine>
+</ubl:Invoice>

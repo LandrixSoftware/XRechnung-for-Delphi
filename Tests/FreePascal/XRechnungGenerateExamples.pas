@@ -279,6 +279,13 @@ begin
   TInvoiceTestCases.TitelPositionsgruppenExtended(inv);
   Sv(ZUGFeRDExtendedVersion_250,'TitelPositionsgruppenExtended-ciiextended-25.xml');
   inv.Free;
+
+  inv := TInvoice.Create;
+  TInvoiceTestCases.UnterpositionenMehrstufig(inv);
+  Sv(XRechnungVersion_30x_UBL,'UnterpositionenMehrstufig-ubl-30x.xml');
+  Sv(ZUGFeRDExtendedVersion_250,'UnterpositionenMehrstufig-ciiextended-25.xml');
+  EA; Sv(PeppolBillingVersion_30,'UnterpositionenMehrstufig-ubl-peppol.xml');
+  inv.Free;
 end;
 
 end.

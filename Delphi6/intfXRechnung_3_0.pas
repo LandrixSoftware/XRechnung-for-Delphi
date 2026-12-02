@@ -119,15 +119,15 @@ var
     end;
     if TXRechnungXMLHelper.SelectNode(_Node,'cac:Item',node) then
     begin
-      _Invoiceline.Description := TXRechnungXMLHelper.SelectNodeText(node,'.//cbc:Description');
-      _Invoiceline.Name := TXRechnungXMLHelper.SelectNodeText(node,'.//cbc:Name');
-      _Invoiceline.BuyersItemIdentification := TXRechnungXMLHelper.SelectNodeText(node,'.//cac:BuyersItemIdentification/cbc:ID');
-      _Invoiceline.SellersItemIdentification := TXRechnungXMLHelper.SelectNodeText(node,'.//cac:SellersItemIdentification/cbc:ID');
-      if (TXRechnungXMLHelper.SelectNode(node,'.//cac:StandardItemIdentification/cbc:ID',node2)) then
+      _Invoiceline.Description := TXRechnungXMLHelper.SelectNodeText(node,'cbc:Description');
+      _Invoiceline.Name := TXRechnungXMLHelper.SelectNodeText(node,'cbc:Name');
+      _Invoiceline.BuyersItemIdentification := TXRechnungXMLHelper.SelectNodeText(node,'cac:BuyersItemIdentification/cbc:ID');
+      _Invoiceline.SellersItemIdentification := TXRechnungXMLHelper.SelectNodeText(node,'cac:SellersItemIdentification/cbc:ID');
+      if (TXRechnungXMLHelper.SelectNode(node,'cac:StandardItemIdentification/cbc:ID',node2)) then
       if (TXRechnungXMLHelper.SelectAttributeText(node2,'schemeID') = '0160') then
         _Invoiceline.GlobalID_EAN_GTIN := node2.text;
-      _Invoiceline.OriginTradeCountry := TXRechnungXMLHelper.SelectNodeText(node,'.//cac:OriginCountry/cbc:IdentificationCode');
-      if TXRechnungXMLHelper.SelectNodes(node,'.//cac:CommodityClassification/cbc:ItemClassificationCode',nodes) then
+      _Invoiceline.OriginTradeCountry := TXRechnungXMLHelper.SelectNodeText(node,'cac:OriginCountry/cbc:IdentificationCode');
+      if TXRechnungXMLHelper.SelectNodes(node,'cac:CommodityClassification/cbc:ItemClassificationCode',nodes) then
       for i := 0 to nodes.length-1 do
       with _Invoiceline.ItemClassifications.AddItemClassification do
       begin
@@ -135,14 +135,14 @@ var
         ListID := TXRechnungXMLHelper.SelectAttributeText(nodes[i],'listID');
         ListVersionID := TXRechnungXMLHelper.SelectAttributeText(nodes[i],'listVersionID');
       end;
-      _Invoiceline.TaxCategory := TXRechnungHelper.InvoiceDutyTaxFeeCategoryCodeFromStr(TXRechnungXMLHelper.SelectNodeText(node,'.//cac:ClassifiedTaxCategory/cbc:ID'));
-      _Invoiceline.TaxPercent := TXRechnungHelper.PercentageFromStr(TXRechnungXMLHelper.SelectNodeText(node,'.//cac:ClassifiedTaxCategory/cbc:Percent'));
-      if TXRechnungXMLHelper.SelectNodes(node,'.//cac:AdditionalItemProperty',nodes) then
+      _Invoiceline.TaxCategory := TXRechnungHelper.InvoiceDutyTaxFeeCategoryCodeFromStr(TXRechnungXMLHelper.SelectNodeText(node,'cac:ClassifiedTaxCategory/cbc:ID'));
+      _Invoiceline.TaxPercent := TXRechnungHelper.PercentageFromStr(TXRechnungXMLHelper.SelectNodeText(node,'cac:ClassifiedTaxCategory/cbc:Percent'));
+      if TXRechnungXMLHelper.SelectNodes(node,'cac:AdditionalItemProperty',nodes) then
       for i := 0 to nodes.length-1 do
       with _Invoiceline.ItemAttributes.AddItemAttribute do
       begin
-        Name := TXRechnungXMLHelper.SelectNodeText(nodes[i],'.//cbc:Name');
-        Value := TXRechnungXMLHelper.SelectNodeText(nodes[i],'.//cbc:Value');
+        Name := TXRechnungXMLHelper.SelectNodeText(nodes[i],'cbc:Name');
+        Value := TXRechnungXMLHelper.SelectNodeText(nodes[i],'cbc:Value');
       end;
       //VAT := TXRechnungXMLHelper.SelectNodeText(node,'.//cac:TaxScheme/cbc:ID');
     end;
@@ -602,21 +602,21 @@ var
     end;
     if TXRechnungXMLHelper.SelectNode(_Node,'.//ram:SpecifiedTradeProduct',node2) then
     begin
-      if (TXRechnungXMLHelper.SelectNode(node2,'.//ram:GlobalID',node3)) then
+      if (TXRechnungXMLHelper.SelectNode(node2,'ram:GlobalID',node3)) then
       if (TXRechnungXMLHelper.SelectAttributeText(node3,'schemeID') = '0160') then
         _Invoiceline.GlobalID_EAN_GTIN := node3.text;
-      _Invoiceline.SellersItemIdentification := TXRechnungXMLHelper.SelectNodeText(node2,'.//ram:SellerAssignedID');
+      _Invoiceline.SellersItemIdentification := TXRechnungXMLHelper.SelectNodeText(node2,'ram:SellerAssignedID');
       _Invoiceline.BuyersItemIdentification := TXRechnungXMLHelper.SelectNodeText(node2,'./ram:BuyerAssignedID');
-      _Invoiceline.Name := TXRechnungXMLHelper.SelectNodeText(node2,'.//ram:Name');
-      _Invoiceline.Description := TXRechnungXMLHelper.SelectNodeText(node2,'.//ram:Description');
-      if TXRechnungXMLHelper.SelectNodes(node2,'.//ram:ApplicableProductCharacteristic',nodes) then
+      _Invoiceline.Name := TXRechnungXMLHelper.SelectNodeText(node2,'ram:Name');
+      _Invoiceline.Description := TXRechnungXMLHelper.SelectNodeText(node2,'ram:Description');
+      if TXRechnungXMLHelper.SelectNodes(node2,'ram:ApplicableProductCharacteristic',nodes) then
       for i := 0 to nodes.length-1 do
       with _Invoiceline.ItemAttributes.AddItemAttribute do
       begin
         Name := TXRechnungXMLHelper.SelectNodeText(nodes[i],'.//ram:Description');
         Value := TXRechnungXMLHelper.SelectNodeText(nodes[i],'.//ram:Value');
       end;
-      if TXRechnungXMLHelper.SelectNodes(node2,'.//ram:DesignatedProductClassification',nodes) then
+      if TXRechnungXMLHelper.SelectNodes(node2,'ram:DesignatedProductClassification',nodes) then
       for i := 0 to nodes.length-1 do
       with _Invoiceline.ItemClassifications.AddItemClassification do
       begin
@@ -628,7 +628,7 @@ var
         end;
         ClassificationName := TXRechnungXMLHelper.SelectNodeText(nodes[i],'.//ram:ClassName');
       end;
-      _Invoiceline.OriginTradeCountry := TXRechnungXMLHelper.SelectNodeText(node2,'.//ram:OriginTradeCountry/ram:ID');
+      _Invoiceline.OriginTradeCountry := TXRechnungXMLHelper.SelectNodeText(node2,'ram:OriginTradeCountry/ram:ID');
     end;
     if TXRechnungXMLHelper.SelectNode(_Node,'.//ram:SpecifiedLineTradeAgreement',node2) then
     begin

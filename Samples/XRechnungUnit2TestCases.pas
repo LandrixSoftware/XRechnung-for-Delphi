@@ -60,6 +60,7 @@ type
     class procedure TitelPositionsgruppen(inv : TInvoice);
     class procedure TitelPositionsgruppenExtended(inv : TInvoice); //nur ZUGFeRD/Factur-X EXTENDED
     class procedure UnterpositionenMehrstufig(inv : TInvoice); //XRechnung UBL, Peppol und ZUGFeRD/Factur-X EXTENDED
+    class procedure Metallzuschlag(inv : TInvoice); //Rohstoffzuschlaege (Kupfer, Messing, Silber) als Positionszuschlag
     class procedure MinimalbeispielB2BOhneLeitwegID(inv : TInvoice);
     class procedure Rechnungskorrektur(inv : TInvoice);
     class procedure Gutschrift(inv : TInvoice);
@@ -2564,6 +2565,130 @@ begin
   inv.ChargeTotalAmount := 0; //Zuschlaege
   inv.PrepaidAmount := 0; //Anzahlungen
   inv.PayableAmount := 7125.84;      //Summe Zahlbar MwSt
+end;
+
+class procedure TInvoiceTestCases.Metallzuschlag(inv: TInvoice);
+var
+  zeile : TInvoiceLine;
+
+  //Legt eine Position an: Grundpreis (enthaelt den Rohstoff zur
+  //Basisnotierung), Betrag inklusive Nachlaessen und Zuschlaegen (BT-131)
+  function AddLine(const _ID,_Name,_ArtNr : String; _Quantity : double;
+    _UnitCode : TInvoiceUnitCode; _Price,_Amount : Currency) : TInvoiceLine;
+  begin
+    Result := inv.InvoiceLines.AddInvoiceLine;
+    Result.ID := _ID;
+    Result.Name := _Name;
+    Result.SellersItemIdentification := _ArtNr;
+    Result.Quantity := _Quantity;
+    Result.UnitCode := _UnitCode;
+    Result.TaxPercent := 19.0;
+    Result.TaxCategory := TInvoiceDutyTaxFeeCategoryCode.idtfcc_S_StandardRate;
+    Result.GrossPriceAmount := _Price;
+    Result.NetPriceAmount := _Price;
+    Result.LineAmount := _Amount;
+  end;
+
+  //Rohstoffzuschlag als Positionszuschlag (BG-28) mit der Berechnungsgrundlage
+  //als Artikelattribute (BG-32, BT-160/BT-161). Die Codeliste UNTDID 7161 hat
+  //keinen Code fuer Metall- oder Rohstoffzuschlaege (AAJ ist dort nicht
+  //enthalten, BR-CL-20), deshalb nur der Grund als Text (BT-144). Der
+  //Datanorm-Rohstoffmerker (CU, MS, AG ...) steht im Grund und in den
+  //Attributnamen, damit jedes Attribut seinem Zuschlag zugeordnet bleibt, auch
+  //wenn eine Position mehrere Rohstoffe traegt.
+  procedure AddRohstoffzuschlag(_Line : TInvoiceLine; const _Reason,_Merker,_Gewicht,
+    _Notierung,_Basis : String; _Amount : Currency);
+
+    procedure AddAttribute(const _Name,_Value : String);
+    begin
+      with _Line.ItemAttributes.AddItemAttribute do
+      begin
+        Name := _Name;
+        Value := _Value;
+      end;
+    end;
+
+  begin
+    with _Line.AllowanceCharges.AddAllowanceCharge do
+    begin
+      ChargeIndicator := true;
+      Reason := _Reason;
+      Amount := _Amount;
+    end;
+    AddAttribute('Rohstoffgewicht '+_Merker,_Gewicht);
+    AddAttribute('Rohstoffnotierung '+_Merker,_Notierung);
+    AddAttribute('Rohstoffbasis '+_Merker,_Basis);
+  end;
+
+begin
+  //Rohstoff- bzw. Metallzuschlaege, wie sie Elektro- und SHK-Betriebe aus
+  //Datanorm (Kupfergewicht und Kupferbasis im B-Satz, Rohstoff-Zuschlagssaetze
+  //im Z-Satz) oder aus dem Grosshandel per IDS uebernehmen.
+  //- Der Positionspreis ist der Grundpreis; er enthaelt den Rohstoff zur
+  //  Basisnotierung (z. B. Kupferbasis 150 EUR/100 kg).
+  //- Der Zuschlag deckt die Differenz zur Tagesnotierung und ist ein eigener
+  //  Positionszuschlag (BG-28): Rohstoffgewicht x (Tagesnotierung - Basisnotierung).
+  //- Die Berechnungsgrundlage steht als Artikelattribut an der Position, damit
+  //  der Empfaenger den Zuschlag nachrechnen kann.
+  //- Ein Rabatt gilt nur fuer den Grundpreis und ist ein eigener
+  //  Positionsnachlass (BG-27).
+  //- Fuer andere Rohstoffe (Aluminium, Blei, Zink, Nickel, Gold ...) aendern
+  //  sich nur Text, Merker und Werte.
+  TitelPositionsgruppen(inv);
+  inv.InvoiceLines.Clear;
+  inv.TaxAmountSubtotals.Clear;
+
+  //Elektro: 100 m Mantelleitung, Kupferzahl 43 kg/km = 4,3 kg je 100 m;
+  //(812,34 - 150,00) EUR/100 kg x 4,3 kg = 28,48 EUR; 10 % Rabatt nur auf
+  //den Grundpreis (85,00 EUR)
+  zeile := AddLine('1','Mantelleitung NYM-J 3x1,5 mm2','NYM-J3X1,5',100,TInvoiceUnitCode.iuc_metre,0.85,104.98);
+  with zeile.AllowanceCharges.AddAllowanceCharge do
+  begin
+    ChargeIndicator := false;
+    ReasonCodeAllowance := TInvoiceAllowanceOrChargeIdentCode.iacic_Discount;
+    Reason := 'Rabatt auf den Grundpreis (ohne Metallzuschlag)';
+    BaseAmount := 85.00;
+    MultiplierFactorNumeric := 10;
+    Amount := 8.50;
+  end;
+  AddRohstoffzuschlag(zeile,'Metallzuschlag Kupfer (CU)','CU','4,3 kg je 100 m',
+    '812,34 EUR/100 kg vom 29.08.2026','150,00 EUR/100 kg',28.48);
+
+  //SHK: 25 m Kupferrohr 15 x 1 mm, 39,1 kg je 100 m = 9,775 kg;
+  //(812,34 - 150,00) EUR/100 kg x 9,775 kg = 64,74 EUR
+  zeile := AddLine('2','Kupferrohr 15 x 1 mm, Stange 5 m','CU15X1',25,TInvoiceUnitCode.iuc_metre,4.10,167.24);
+  AddRohstoffzuschlag(zeile,'Metallzuschlag Kupfer (CU)','CU','39,1 kg je 100 m',
+    '812,34 EUR/100 kg vom 29.08.2026','150,00 EUR/100 kg',64.74);
+
+  //SHK: 10 Kugelhaehne aus Messing, je 0,35 kg = 3,5 kg;
+  //(520,00 - 280,00) EUR/100 kg x 3,5 kg = 8,40 EUR
+  zeile := AddLine('3','Kugelhahn DN 20 Messing','KH-DN20-MS',10,TInvoiceUnitCode.iuc_piece,18.40,192.40);
+  AddRohstoffzuschlag(zeile,'Metallzuschlag Messing (MS)','MS','0,35 kg je Stk',
+    'MS 58 520,00 EUR/100 kg vom 29.08.2026','280,00 EUR/100 kg',8.40);
+
+  //SHK: 1 kg Silberhartlot mit 45 % Silber = 450 g; die Basis ist 0, der
+  //Grundpreis enthaelt kein Silber: 0,95 EUR/g x 450 g = 427,50 EUR
+  zeile := AddLine('4','Silberhartlot L-Ag45, 2 mm','AG45-2',1,TInvoiceUnitCode.iuc_kilogram,85.00,512.50);
+  AddRohstoffzuschlag(zeile,'Edelmetallzuschlag Silber (AG)','AG','450 g je kg (45 %)',
+    '950,00 EUR/kg vom 29.08.2026','0,00 EUR/kg',427.50);
+
+  //104,98 + 167,24 + 192,40 + 512,50 = 977,12
+  inv.TaxAmountTotal := 185.65; //Summe der gesamten MwSt
+  with inv.TaxAmountSubtotals.AddTaxAmount do
+  begin
+    TaxPercent := 19.0;
+    TaxCategory := TInvoiceDutyTaxFeeCategoryCode.idtfcc_S_StandardRate;
+    TaxableAmount := 977.12;
+    TaxAmount := 185.65;
+  end;
+
+  inv.LineAmount := 977.12;         //Summe
+  inv.TaxExclusiveAmount := 977.12; //Summe ohne MwSt
+  inv.TaxInclusiveAmount := 1162.77; //Summe inkl MwSt
+  inv.AllowanceTotalAmount := 0; //Abzuege
+  inv.ChargeTotalAmount := 0; //Zuschlaege
+  inv.PrepaidAmount := 0; //Anzahlungen
+  inv.PayableAmount := 1162.77;      //Summe Zahlbar MwSt
 end;
 
 class procedure TInvoiceTestCases.VierNachkommastellen(inv: TInvoice);

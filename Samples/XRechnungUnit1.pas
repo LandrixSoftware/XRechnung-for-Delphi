@@ -542,6 +542,21 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,PeppolBillingVersion_30,ValidXMLExamplesPath+'UnterpositionenMehrstufig-ubl-peppol.xml');
   inv.Free;
 
+  //Rohstoffzuschlaege (Kupfer, Messing, Silber) als Positionszuschlag mit
+  //Berechnungsgrundlage als Artikelattribut
+  inv := TInvoice.Create;
+  TInvoiceTestCases.Metallzuschlag(inv);
+  TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UBL,ValidXMLExamplesPath+'Metallzuschlag-ubl-30x.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Metallzuschlag-ciiEN16931-25.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Metallzuschlag-ciiextended-25.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Metallzuschlag-cii-30x.xml');
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
+  TXRechnungInvoiceAdapter.SaveToFile(inv,PeppolBillingVersion_30,ValidXMLExamplesPath+'Metallzuschlag-ubl-peppol.xml');
+  inv.Free;
+
   {$IFDEF USE_Valitool}
   Memo3.Clear;
 
@@ -912,6 +927,8 @@ begin
       24: TInvoiceTestCases.TitelPositionsgruppenExtended(inv);
       //Unterpositionen ueber drei Ebenen, nur XRechnung UBL, Peppol und ZUGFeRD/Factur-X EXTENDED
       25: TInvoiceTestCases.UnterpositionenMehrstufig(inv);
+      //Rohstoffzuschlaege (Kupfer, Messing, Silber) als Positionszuschlag
+      26: TInvoiceTestCases.Metallzuschlag(inv);
       else ShowMessage('Hat einer was vergessen!');
     end;
 

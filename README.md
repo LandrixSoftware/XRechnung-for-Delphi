@@ -227,6 +227,15 @@ Beispiele: `TInvoiceTestCases.TitelPositionsgruppen` und `TitelPositionsgruppenE
 `UnterpositionenMehrstufig`. Ausführlich, mit Regeln für Kalkulationen (absolute Mengen, Summen je
 Ebene, negative Werte), in [Documentation/Unterpositionen.md](Documentation/Unterpositionen.md).
 
+### Rohstoff- und Metallzuschläge
+
+Kupfer-, Messing- oder Silberzuschläge (aus Datanorm oder per IDS übernommen) kommen als eigener
+Positionszuschlag in die Rechnung: der Grundpreis (Rohstoff zur Basisnotierung) in `NetPriceAmount`,
+die Differenz zur Tagesnotierung als Eintrag in `AllowanceCharges` mit `ChargeIndicator := true` und
+dem Grund als Text (UNTDID 7161 hat keinen Code dafür), die Berechnungsgrundlage (Gewicht,
+Tagesnotierung, Basis je Datanorm-Rohstoffmerker) als `ItemAttributes`. Beispiel: `TInvoiceTestCases.Metallzuschlag`, ausführlich in
+[Documentation/Metallzuschlag.md](Documentation/Metallzuschlag.md).
+
 ## Rechnung lesen
 
 Derselbe Aufruf nimmt XML und PDF entgegen; erst der letzte Parameter erlaubt den PDF-Weg:
@@ -270,10 +279,10 @@ in [Distribution/README.md](Distribution/README.md).
 - [Samples/](Samples/) – VCL-Demo zum Erzeugen, Validieren und Visualisieren. Die Testfälle in
   `XRechnungUnit2TestCases.pas` decken vom Minimalbeispiel bis zu Skonto, Differenzbesteuerung und
   Reverse-Charge alles ab, was die Bibliothek kann.
-- [ValidXMLExamples/](ValidXMLExamples/) – 114 aus diesen Testfällen erzeugte Rechnungen, alle gegen
+- [ValidXMLExamples/](ValidXMLExamples/) – 119 aus diesen Testfällen erzeugte Rechnungen, alle gegen
   den KoSIT-Validator geprüft (Schema, Schematron, Acceptance).
 - [Tests/FreePascal/](Tests/FreePascal/) – Schreib-Parität und Lese-Roundtrip unter FreePascal gegen
-  dieselben 114 Dateien.
+  dieselben 119 Dateien.
 - [Tests/PdfExtract/](Tests/PdfExtract/) – Test der PDF-Anhangsextraktion unter Delphi und FreePascal.
 
 ## Sicherheit und Cyber Resilience Act / Security and Cyber Resilience Act
@@ -297,6 +306,8 @@ library or the application.
   **Enthält einen Migrationshinweis für Anwendungen bis Version 3.0.2.7.**
 - [Unterpositionen](Documentation/Unterpositionen.md) – welche Formate sie kennen, mehrere Ebenen,
   Summenregeln, negative Werte und Abschläge, Unterschiede zwischen den Versionen.
+- [Rohstoff- und Metallzuschläge](Documentation/Metallzuschlag.md) – Kupfer, Messing, Silber und
+  andere Rohstoffe aus Datanorm oder IDS als Positionszuschlag mit nachrechenbarer Grundlage.
 - [Optionaler ZUGFeRD-Lesepfad](Documentation/ZUGFeRD-Support.md) – Anbindung von
   [ZUGFeRD-for-Delphi](https://github.com/LandrixSoftware/ZUGFeRD-for-Delphi) über den Schalter
   `ZUGFeRD_Support`, um an Profil-Inhalte jenseits des XRechnungs-Modells zu kommen.

@@ -286,6 +286,15 @@ begin
   Sv(ZUGFeRDExtendedVersion_250,'UnterpositionenMehrstufig-ciiextended-25.xml');
   EA; Sv(PeppolBillingVersion_30,'UnterpositionenMehrstufig-ubl-peppol.xml');
   inv.Free;
+
+  inv := TInvoice.Create;
+  TInvoiceTestCases.Metallzuschlag(inv);
+  Sv(XRechnungVersion_30x_UBL,'Metallzuschlag-ubl-30x.xml');
+  Sv(ZUGFeRDEN16931Version_250,'Metallzuschlag-ciiEN16931-25.xml');
+  Sv(ZUGFeRDExtendedVersion_250,'Metallzuschlag-ciiextended-25.xml');
+  Sv(XRechnungVersion_30x_UNCEFACT,'Metallzuschlag-cii-30x.xml');
+  EA; Sv(PeppolBillingVersion_30,'Metallzuschlag-ubl-peppol.xml');
+  inv.Free;
 end;
 
 end.

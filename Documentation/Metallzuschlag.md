@@ -66,7 +66,7 @@ auf den Cent gerundet. Ist die Basis 0, ist das der ganze Rohstoffwert.
 **Kein Code.** Die Codeliste für Zuschlagsgründe (UNTDID 7161) hat keinen Code für Metall- oder
 Rohstoffzuschläge. Der Grund als Text genügt (BR-CO-24: Grund oder Code). Codes, die man dafür
 findet, etwa `AAJ`, stehen nicht in der Liste; der KoSIT-Validator weist sie ab (BR-CL-20 in
-XRechnung, FX-SCH-A-001139 in ZUGFeRD).
+XRechnung, FX-SCH-A-000624 in ZUGFeRD EN16931, FX-SCH-A-001139 in ZUGFeRD EXTENDED).
 
 **Berechnungsgrundlage.** Als Artikelattribute (`ItemAttributes`, BT-160/BT-161) an der Position,
 drei je Rohstoff. Der Datanorm-Rohstoffmerker steht im Namen, damit jedes Attribut seinem Zuschlag
@@ -93,8 +93,10 @@ Zuschlag hängen, er ist ein weiterer Nachlass mit eigenem Text.
 **Gutschrift und Storno.** In einer Gutschrift (Rechnungsart 381) bleiben Preise, Nachlässe und
 Zuschläge positiv. Wer stattdessen mit negativer Menge storniert, muss Nachlass *und* Zuschlag
 umkehren: Für die Kabelposition des Beispiels ergibt das −85,00 + 8,50 − 28,48 = −104,98 €; wer nur
-Menge und Zuschlag umkehrt, kommt auf −121,98 €. So eine Rechnung vor dem Einsatz mit dem Validator
-prüfen.
+Menge und Zuschlag umkehrt, kommt auf −121,98 €. Trägt der Nachlass Basisbetrag und Prozentsatz, muss
+auch der Basisbetrag negativ werden (−85,00 × 10 % = −8,50); sonst lehnt XRechnung die Rechnung mit
+PEPPOL-EN16931-R040 ab (Betrag = Basisbetrag × Prozentsatz / 100). So eine Rechnung vor dem Einsatz
+mit dem Validator prüfen.
 
 ## Das Beispiel
 

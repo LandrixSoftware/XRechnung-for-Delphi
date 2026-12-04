@@ -333,6 +333,22 @@ begin
       InternalReadParty(_Invoice.AccountingSupplierParty,node);
     if TXRechnungXMLHelper.SelectNode(xml,'//cac:AccountingCustomerParty/cac:Party',node) then
       InternalReadParty(_Invoice.AccountingCustomerParty,node);
+    if TXRechnungXMLHelper.SelectNode(xml,'//cac:PayeeParty',node) then
+    begin
+      if TXRechnungXMLHelper.SelectNode(node,'./cac:PartyIdentification/cbc:ID',node2) then
+      begin
+        if node2.attributes.getNamedItem('schemeID') <> nil then
+          _Invoice.PayeeParty.IdentifierSchemeID := node2.attributes.getNamedItem('schemeID').text;
+        _Invoice.PayeeParty.Identifier := node2.text;
+      end;
+      _Invoice.PayeeParty.Name := TXRechnungXMLHelper.SelectNodeText(node,'./cac:PartyName/cbc:Name');
+      if TXRechnungXMLHelper.SelectNode(node,'./cac:PartyLegalEntity/cbc:CompanyID',node2) then
+      begin
+        if node2.attributes.getNamedItem('schemeID') <> nil then
+          _Invoice.PayeeParty.LegalRegistrationIDSchemeID := node2.attributes.getNamedItem('schemeID').text;
+        _Invoice.PayeeParty.LegalRegistrationID := node2.text;
+      end;
+    end;
     if TXRechnungXMLHelper.SelectNode(xml,'//cac:Delivery',node) then
     begin
       if TXRechnungXMLHelper.SelectNode(node,'.//cbc:ActualDeliveryDate',node2) then
@@ -1006,6 +1022,24 @@ begin
       _Invoice.AccountingSupplierParty.BankAssignedCreditorIdentifier := TXRechnungXMLHelper.SelectNodeText(nodeApplicableHeaderTradeAgreement,'.//ram:CreditorReferenceID');
       _Invoice.PaymentID := TXRechnungXMLHelper.SelectNodeText(nodeApplicableHeaderTradeAgreement,'.//ram:PaymentReference');
       _Invoice.InvoiceCurrencyCode := TXRechnungXMLHelper.SelectNodeText(nodeApplicableHeaderTradeAgreement,'.//ram:InvoiceCurrencyCode');
+      if TXRechnungXMLHelper.SelectNode(nodeApplicableHeaderTradeAgreement,'./ram:PayeeTradeParty',node2) then
+      begin
+        //BT-60 steht ohne Schema in ram:ID, mit Schema in ram:GlobalID
+        if TXRechnungXMLHelper.SelectNode(node2,'./ram:GlobalID',node3) then
+        begin
+          if node3.attributes.getNamedItem('schemeID') <> nil then
+            _Invoice.PayeeParty.IdentifierSchemeID := node3.attributes.getNamedItem('schemeID').text;
+          _Invoice.PayeeParty.Identifier := node3.text;
+        end else
+          _Invoice.PayeeParty.Identifier := TXRechnungXMLHelper.SelectNodeText(node2,'./ram:ID');
+        _Invoice.PayeeParty.Name := TXRechnungXMLHelper.SelectNodeText(node2,'./ram:Name');
+        if TXRechnungXMLHelper.SelectNode(node2,'./ram:SpecifiedLegalOrganization/ram:ID',node3) then
+        begin
+          if node3.attributes.getNamedItem('schemeID') <> nil then
+            _Invoice.PayeeParty.LegalRegistrationIDSchemeID := node3.attributes.getNamedItem('schemeID').text;
+          _Invoice.PayeeParty.LegalRegistrationID := node3.text;
+        end;
+      end;
       if TXRechnungXMLHelper.SelectNodes(nodeApplicableHeaderTradeAgreement,'.//ram:SpecifiedTradeSettlementPaymentMeans',nodes) then
       for i := 0 to nodes.length-1 do
       with _Invoice.PaymentTypes.AddPaymentType do
@@ -1756,6 +1790,27 @@ begin
         AddChild('cbc:Telephone').Text := _Invoice.AccountingCustomerParty.ContactTelephone;
       if (_Invoice.AccountingCustomerParty.ContactElectronicMail <> '') then
         AddChild('cbc:ElectronicMail').Text := _Invoice.AccountingCustomerParty.ContactElectronicMail;
+    end;
+  end;
+
+  if not _Invoice.PayeeParty.IsEmpty then
+  with xRoot.AddChild('cac:PayeeParty') do //BG-10
+  begin
+    if _Invoice.PayeeParty.Identifier <> '' then
+    with AddChild('cac:PartyIdentification').AddChild('cbc:ID') do
+    begin
+      if _Invoice.PayeeParty.IdentifierSchemeID <> '' then
+        Attributes['schemeID'] := _Invoice.PayeeParty.IdentifierSchemeID;
+      Text := _Invoice.PayeeParty.Identifier;
+    end;
+    if _Invoice.PayeeParty.Name <> '' then
+      AddChild('cac:PartyName').AddChild('cbc:Name').Text := _Invoice.PayeeParty.Name;
+    if _Invoice.PayeeParty.LegalRegistrationID <> '' then
+    with AddChild('cac:PartyLegalEntity').AddChild('cbc:CompanyID') do
+    begin
+      if _Invoice.PayeeParty.LegalRegistrationIDSchemeID <> '' then
+        Attributes['schemeID'] := _Invoice.PayeeParty.LegalRegistrationIDSchemeID;
+      Text := _Invoice.PayeeParty.LegalRegistrationID;
     end;
   end;
 
@@ -2638,6 +2693,29 @@ begin
         AddChild('ram:PaymentReference').Text := _Invoice.PaymentID;
       //zuviel AddChild('ram:TaxCurrencyCode').Text := _Invoice.TaxCurrencyCode;
       AddChild('ram:InvoiceCurrencyCode').Text := _Invoice.InvoiceCurrencyCode;
+      if not _Invoice.PayeeParty.IsEmpty then
+      with AddChild('ram:PayeeTradeParty') do //BG-10
+      begin
+        if _Invoice.PayeeParty.Identifier <> '' then
+        begin
+          if _Invoice.PayeeParty.IdentifierSchemeID <> '' then
+          with AddChild('ram:GlobalID') do
+          begin
+            Attributes['schemeID'] := _Invoice.PayeeParty.IdentifierSchemeID;
+            Text := _Invoice.PayeeParty.Identifier;
+          end else
+            AddChild('ram:ID').Text := _Invoice.PayeeParty.Identifier;
+        end;
+        if _Invoice.PayeeParty.Name <> '' then
+          AddChild('ram:Name').Text := _Invoice.PayeeParty.Name;
+        if _Invoice.PayeeParty.LegalRegistrationID <> '' then
+        with AddChild('ram:SpecifiedLegalOrganization').AddChild('ram:ID') do
+        begin
+          if _Invoice.PayeeParty.LegalRegistrationIDSchemeID <> '' then
+            Attributes['schemeID'] := _Invoice.PayeeParty.LegalRegistrationIDSchemeID;
+          Text := _Invoice.PayeeParty.LegalRegistrationID;
+        end;
+      end;
       for i := 0 to _Invoice.PaymentTypes.Count-1 do
       if _Invoice.PaymentTypes[i].PaymentMeansCode <> ipmc_NotImplemented then
       with AddChild('ram:SpecifiedTradeSettlementPaymentMeans') do

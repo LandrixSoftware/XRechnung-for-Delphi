@@ -557,6 +557,20 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,PeppolBillingVersion_30,ValidXMLExamplesPath+'Metallzuschlag-ubl-peppol.xml');
   inv.Free;
 
+  //BG-10 abweichender Zahlungsempfaenger (Factoring)
+  inv := TInvoice.Create;
+  TInvoiceTestCases.Zahlungsempfaenger(inv);
+  TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UBL,ValidXMLExamplesPath+'Zahlungsempfaenger-ubl-30x.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Zahlungsempfaenger-ciiEN16931-25.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Zahlungsempfaenger-ciiextended-25.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Zahlungsempfaenger-cii-30x.xml');
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
+  TXRechnungInvoiceAdapter.SaveToFile(inv,PeppolBillingVersion_30,ValidXMLExamplesPath+'Zahlungsempfaenger-ubl-peppol.xml');
+  inv.Free;
+
   {$IFDEF USE_Valitool}
   Memo3.Clear;
 
@@ -929,6 +943,8 @@ begin
       25: TInvoiceTestCases.UnterpositionenMehrstufig(inv);
       //Rohstoffzuschlaege (Kupfer, Messing, Silber) als Positionszuschlag
       26: TInvoiceTestCases.Metallzuschlag(inv);
+      //BG-10 abweichender Zahlungsempfaenger (Factoring)
+      27: TInvoiceTestCases.Zahlungsempfaenger(inv);
       else ShowMessage('Hat einer was vergessen!');
     end;
 

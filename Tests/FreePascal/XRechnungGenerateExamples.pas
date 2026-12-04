@@ -295,6 +295,15 @@ begin
   Sv(XRechnungVersion_30x_UNCEFACT,'Metallzuschlag-cii-30x.xml');
   EA; Sv(PeppolBillingVersion_30,'Metallzuschlag-ubl-peppol.xml');
   inv.Free;
+
+  inv := TInvoice.Create;
+  TInvoiceTestCases.Zahlungsempfaenger(inv);
+  Sv(XRechnungVersion_30x_UBL,'Zahlungsempfaenger-ubl-30x.xml');
+  Sv(ZUGFeRDEN16931Version_250,'Zahlungsempfaenger-ciiEN16931-25.xml');
+  Sv(ZUGFeRDExtendedVersion_250,'Zahlungsempfaenger-ciiextended-25.xml');
+  Sv(XRechnungVersion_30x_UNCEFACT,'Zahlungsempfaenger-cii-30x.xml');
+  EA; Sv(PeppolBillingVersion_30,'Zahlungsempfaenger-ubl-peppol.xml');
+  inv.Free;
 end;
 
 end.

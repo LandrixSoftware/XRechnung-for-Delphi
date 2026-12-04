@@ -85,8 +85,11 @@ type
     class function DateToStrUNCEFACTFormat(const _Val : TDateTime) : String;
     class function AmountToStr(_Val : Currency) : String;
     class function AmountFromStr(_Val : String) : Currency;
-    class function UnitPriceAmountToStr(_Val : Currency) : String;
-    class function UnitPriceAmountFromStr(_Val : String) : Currency;
+    class function UnitPriceAmountToStr(_Val : double) : String;
+    class function UnitPriceAmountFromStr(_Val : String) : double;
+    //Dezimalzahl ohne feste Stellenzahl (fuer Mengen und Einzelpreise, keine BR-DEC-Regel):
+    //hoechstens 15 signifikante Stellen, Nullen am Ende bis auf _MinDecimalPlaces gekuerzt
+    class function DecimalToStr(_Val : double; _MinDecimalPlaces : Integer) : String;
     class function FloatToStr(_Val : double; _DecimalPlaces : Integer = 2) : String;
     class function FloatFromStr(_Val : String) : double;
     class function PercentageToStr(_Val : double) : String;
@@ -931,7 +934,7 @@ begin
 end;
 
 class function TXRechnungHelper.UnitPriceAmountFromStr(
-  _Val: String): Currency;
+  _Val: String): double;
 var
   fs : TFormatSettings;
 begin
@@ -939,19 +942,54 @@ begin
   if _Val = '' then
     exit;
   fs := XmlFormatSettings;
-  Result := StrToCurrDef(_Val,0,fs);
+  Result := StrToFloatDef(_Val,0,fs);
 end;
 
 class function TXRechnungHelper.UnitPriceAmountToStr(
-  _Val: Currency): String;
-var
-  lRounded : Currency;
+  _Val: double): String;
 begin
-  lRounded := RoundTo(_Val,-2);
-  if _Val = lRounded then
-    Result := Format('%.2f',[_Val],XmlFormatSettings)
-  else
-    Result := Format('%.4f',[_Val],XmlFormatSettings);
+  //BT-146/BT-148 sind Einzelpreise ohne Begrenzung der Nachkommastellen (keine BR-DEC-Regel).
+  //Wie bisher 2 Stellen, wenn das reicht, sonst mindestens 4: 1 -> 1.00, 0.125 -> 0.1250,
+  //0.012345678 -> 0.012345678
+  Result := DecimalToStr(_Val,2);
+  if (Pos('.',Result) > 0) and (Length(Result) - Pos('.',Result) = 3) then
+    Result := Result + '0';
+end;
+
+class function TXRechnungHelper.DecimalToStr(_Val: double;
+  _MinDecimalPlaces: Integer): String;
+const
+  SIGNIFICANT_DIGITS = 15; //mehr Stellen traegt double nicht verlaesslich (0.175 statt 0.17499999999999999)
+  MAX_DECIMAL_PLACES = 17; //mehr Nachkommastellen gibt Format unter Win64 nicht aus
+var
+  lDecimalPlaces : Integer;
+  lAbs : double;
+begin
+  lAbs := Abs(_Val);
+  if lAbs < 1 then
+  begin
+    //Fuehrende Nullen nach dem Komma zaehlen nicht als signifikante Stellen
+    lDecimalPlaces := SIGNIFICANT_DIGITS;
+    while (lAbs > 0) and (lAbs < 0.1) and (lDecimalPlaces < MAX_DECIMAL_PLACES) do
+    begin
+      lAbs := lAbs * 10;
+      Inc(lDecimalPlaces);
+    end;
+  end else
+    lDecimalPlaces := SIGNIFICANT_DIGITS - Length(Format('%.0f',[lAbs],XmlFormatSettings));
+  if lDecimalPlaces < _MinDecimalPlaces then
+    lDecimalPlaces := _MinDecimalPlaces;
+  Result := Format('%.'+IntToStr(lDecimalPlaces)+'f',[_Val],XmlFormatSettings);
+  //Sehr grosse Werte gibt Format in Exponentialdarstellung aus - dort nicht kuerzen
+  if (Pos('E',UpperCase(Result)) > 0) or (Pos('.',Result) = 0) then
+    exit;
+  while (Result[Length(Result)] = '0') and (Length(Result) - Pos('.',Result) > _MinDecimalPlaces) do
+    Delete(Result,Length(Result),1);
+  if Result[Length(Result)] = '.' then
+    Delete(Result,Length(Result),1);
+  //-0.00 vermeiden (negative Null oder Werte, die auf 0 gerundet werden)
+  if (Result[1] = '-') and (LastDelimiter('123456789',Result) = 0) then
+    Delete(Result,1,1);
 end;
 
 class function TXRechnungHelper.DateFromStrUBLFormat(const _Val : String) : TDateTime;
@@ -1980,7 +2018,10 @@ end;
 
 class function TXRechnungHelper.QuantityToStr(_Val: double): String;
 begin
-  Result := Format('%.4f',[_Val],XmlFormatSettings);
+  //BT-129 ist eine Menge ohne Begrenzung der Nachkommastellen (keine BR-DEC-Regel).
+  //Wie bisher mindestens 4 Stellen, mehr nur wenn noetig: 1 -> 1.0000, 0.175 -> 0.1750,
+  //0.123456987 -> 0.123456987
+  Result := DecimalToStr(_Val,4);
 end;
 
 class function TXRechnungHelper.BaseQuantityToStr(_Val: double): String;

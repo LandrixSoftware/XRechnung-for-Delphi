@@ -515,6 +515,19 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,PeppolBillingVersion_30,ValidXMLExamplesPath+'Basismenge-Nachkommastellen-ubl-peppol.xml');
   inv.Free;
 
+  inv := TInvoice.Create;
+  TInvoiceTestCases.MengeEinzelpreisNachkommastellen(inv);
+  TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UBL,ValidXMLExamplesPath+'Menge-Einzelpreis-Nachkommastellen-ubl-30x.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Menge-Einzelpreis-Nachkommastellen-ciiEN16931-25.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Menge-Einzelpreis-Nachkommastellen-ciiextended-25.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Menge-Einzelpreis-Nachkommastellen-cii-30x.xml');
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
+  TXRechnungInvoiceAdapter.SaveToFile(inv,PeppolBillingVersion_30,ValidXMLExamplesPath+'Menge-Einzelpreis-Nachkommastellen-ubl-peppol.xml');
+  inv.Free;
+
   //Lieferschein je Position gibt es nur in EXTENDED; die EN16931-Datei zeigt,
   //dass die Angaben dort weggelassen werden
   inv := TInvoice.Create;
@@ -929,6 +942,8 @@ begin
       25: TInvoiceTestCases.UnterpositionenMehrstufig(inv);
       //Rohstoffzuschlaege (Kupfer, Messing, Silber) als Positionszuschlag
       26: TInvoiceTestCases.Metallzuschlag(inv);
+      //Menge und Einzelpreise mit mehr als 4 Nachkommastellen
+      27: TInvoiceTestCases.MengeEinzelpreisNachkommastellen(inv);
       else ShowMessage('Hat einer was vergessen!');
     end;
 

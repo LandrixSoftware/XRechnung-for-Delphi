@@ -37,10 +37,10 @@ Der eigentliche Lese- und Schreibcode in `intf.XRechnung_3_0.pas` ist dadurch
 
 Alle drei nutzen `XRechnungXmlCompare.pas` für den kanonischen Vergleich (DOM-Baum;
 Whitespace-, Einrückungs- und Attribut-Reihenfolge-unabhängig) und geben eine
-PASS/FAIL-Summary aus (ExitCode 0 = alles in Ordnung: 119 Dateien bei Parity und
+PASS/FAIL-Summary aus (ExitCode 0 = alles in Ordnung: 124 Dateien bei Parity und
 Roundtrip, 240 Fälle beim Präfixtest).
 
-Der Roundtrip taugt als Lesetest, weil Lesen+Schreiben über alle 119
+Der Roundtrip taugt als Lesetest, weil Lesen+Schreiben über alle 124
 Golden-Files verlustfrei ist — unter Delphi ebenso wie unter FPC. Jede
 Abweichung ist damit ein echter Lesefehler: ein fehlendes Kindelement heißt
 „Feld nicht gelesen“, eine Text- oder Attributabweichung „falsch

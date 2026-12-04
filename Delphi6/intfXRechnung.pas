@@ -752,10 +752,23 @@ class function TXRechnungHelper.DecimalToStr(_Val: double;
   _MinDecimalPlaces: Integer): String;
 const
   SIGNIFICANT_DIGITS = 15; //mehr Stellen traegt double nicht verlaesslich (0.175 statt 0.17499999999999999)
+  MAX_DECIMAL_PLACES = 17; //mehr Nachkommastellen gibt Format unter Win64 nicht aus
 var
   lDecimalPlaces : Integer;
+  lAbs : double;
 begin
-  lDecimalPlaces := SIGNIFICANT_DIGITS - Length(Format('%.0f',[Abs(_Val)]));
+  lAbs := Abs(_Val);
+  if lAbs < 1 then
+  begin
+    //Fuehrende Nullen nach dem Komma zaehlen nicht als signifikante Stellen
+    lDecimalPlaces := SIGNIFICANT_DIGITS;
+    while (lAbs > 0) and (lAbs < 0.1) and (lDecimalPlaces < MAX_DECIMAL_PLACES) do
+    begin
+      lAbs := lAbs * 10;
+      Inc(lDecimalPlaces);
+    end;
+  end else
+    lDecimalPlaces := SIGNIFICANT_DIGITS - Length(Format('%.0f',[lAbs]));
   if lDecimalPlaces < _MinDecimalPlaces then
     lDecimalPlaces := _MinDecimalPlaces;
   Result := StringReplace(Format('%.'+IntToStr(lDecimalPlaces)+'f',[_Val]),DecimalSeparator,'.',[rfReplaceAll]);
@@ -766,6 +779,9 @@ begin
     Delete(Result,Length(Result),1);
   if Result[Length(Result)] = '.' then
     Delete(Result,Length(Result),1);
+  //-0.00 vermeiden (negative Null oder Werte, die auf 0 gerundet werden)
+  if (Result[1] = '-') and (LastDelimiter('123456789',Result) = 0) then
+    Delete(Result,1,1);
 end;
 
 class function TXRechnungHelper.DateFromStrUBLFormat(const _Val : String) : TDateTime;

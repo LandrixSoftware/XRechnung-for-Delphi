@@ -32,13 +32,13 @@ Zeile 3</ram:Description>
       </ram:SpecifiedTradeProduct>
       <ram:SpecifiedLineTradeAgreement>
         <ram:GrossPriceProductTradePrice>
-          <ram:ChargeAmount>123.456789</ram:ChargeAmount>
+          <ram:ChargeAmount>125.12345678</ram:ChargeAmount>
           <ram:BasisQuantity unitCode="TNE">1.00</ram:BasisQuantity>
           <ram:AppliedTradeAllowanceCharge>
             <ram:ChargeIndicator>
               <udt:Indicator>false</udt:Indicator>
             </ram:ChargeIndicator>
-            <ram:ActualAmount>0.00</ram:ActualAmount>
+            <ram:ActualAmount>1.66666778</ram:ActualAmount>
           </ram:AppliedTradeAllowanceCharge>
         </ram:GrossPriceProductTradePrice>
         <ram:NetPriceProductTradePrice>

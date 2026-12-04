@@ -112,8 +112,8 @@ Zeile 3</cbc:Description>
       <cbc:BaseQuantity unitCode="TNE">1.00</cbc:BaseQuantity>
       <cac:AllowanceCharge>
         <cbc:ChargeIndicator>false</cbc:ChargeIndicator>
-        <cbc:Amount currencyID="EUR">0.00</cbc:Amount>
-        <cbc:BaseAmount currencyID="EUR">123.456789</cbc:BaseAmount>
+        <cbc:Amount currencyID="EUR">1.66666778</cbc:Amount>
+        <cbc:BaseAmount currencyID="EUR">125.12345678</cbc:BaseAmount>
       </cac:AllowanceCharge>
     </cac:Price>
   </cac:InvoiceLine>

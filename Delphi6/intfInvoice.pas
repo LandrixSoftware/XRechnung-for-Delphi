@@ -608,7 +608,7 @@ type
     TaxExemptionReasonCode : String; //nur ZUGFeRD/Factur-X EXTENDED, Code (VATEX), muss mit BT-121 uebereinstimmen
     // BG-29 Detailinformationen zum (Artikel-)-Preis
     GrossPriceAmount : double; //BG-29, BT-148 Brutto-Einzelpreis
-    DiscountOnTheGrossPrice : Currency; //BG-29, BT-147 Rabatt auf den Bruttopreis ergibt Nettopreis, nur ein Rabatt moeglich wegen UBL, obwohl CII mehrere erlaubt
+    DiscountOnTheGrossPrice : double; //BG-29, BT-147 Rabatt auf den Bruttopreis ergibt Nettopreis, nur ein Rabatt moeglich wegen UBL, obwohl CII mehrere erlaubt
     NetPriceAmount : double; //BG-29, BT-146 Netto-Einzelpreis
     BaseQuantity : double; //BG-29, BT-149 Preiseinheit
     BaseQuantityUnitCode : TInvoiceUnitCode; //BG-29, BT-150 Preiseinheit Mengeneinheit

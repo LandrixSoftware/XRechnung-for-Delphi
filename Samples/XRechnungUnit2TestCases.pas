@@ -2962,8 +2962,8 @@ begin
     UnitCode := TInvoiceUnitCode.iuc_tonne_metric_ton; //Mengeneinheit
     TaxPercent := 19.0; //MwSt
     TaxCategory := TInvoiceDutyTaxFeeCategoryCode.idtfcc_S_StandardRate;
-    GrossPriceAmount := 123.456789; //Brutto-Einzelpreis mit 6 Nachkommastellen
-    DiscountOnTheGrossPrice := 0;
+    GrossPriceAmount := 125.12345678; //Brutto-Einzelpreis mit 8 Nachkommastellen
+    DiscountOnTheGrossPrice := 1.66666778; //Rabatt auf den Bruttopreis, Brutto - Rabatt = Netto
     NetPriceAmount := 123.456789; //Netto-Einzelpreis mit 6 Nachkommastellen
     BaseQuantity := 1; //Preiseinheit
     BaseQuantityUnitCode := TInvoiceUnitCode.iuc_tonne_metric_ton;

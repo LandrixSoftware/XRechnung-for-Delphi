@@ -770,6 +770,24 @@ type
     procedure Clear;
   end;
 
+  //BG-10 Zahlungsempfaenger, nur anzugeben, wenn er vom Verkaeufer abweicht (z.B. Factoring)
+  //Wird nur geschrieben, wenn mindestens ein Feld belegt ist. Ist BG-10 vorhanden, ist BT-59 Pflicht (BR-17).
+  TInvoicePayeeParty = class(TObject)
+  public
+    Name : String; //BT-59 Name des Zahlungsempfaengers
+    //BT-60 Kennung des Zahlungsempfaengers
+    //CII: ohne SchemeID als ram:ID, mit SchemeID als ram:GlobalID
+    //UBL: cac:PartyIdentification/cbc:ID, SchemeID optional (z.B. SEPA fuer die Glaeubiger-ID)
+    Identifier : String;
+    IdentifierSchemeID : String; //BT-60-1 optional, Werte aus ICD-Liste (ISO/IEC 6523), z.B. 0088 GLN
+    LegalRegistrationID : String; //BT-61 Kennung der rechtlichen Registrierung (z.B. Handelsregisternummer)
+    LegalRegistrationIDSchemeID : String; //BT-61-1 optional, Werte aus ICD-Liste (ISO/IEC 6523)
+  public
+    constructor Create;
+    procedure Clear;
+    function IsEmpty : Boolean;
+  end;
+
   TInvoicePrecedingInvoiceReference = class(TObject)
   public
     ID : String;
@@ -881,6 +899,7 @@ type
     AccountingSupplierParty : TInvoiceAccountingParty;
     AccountingCustomerParty : TInvoiceAccountingParty;
     DeliveryInformation : TInvoiceDeliveryInformation;
+    PayeeParty : TInvoicePayeeParty; //BG-10 Zahlungsempfaenger, optional
 
     PaymentID : String; //Verwendungszweck der Ueberweisung/Lastschrift
     PaymentTypes : TInvoicePaymentTypeList; //Zahlungswege
@@ -945,6 +964,7 @@ begin
   AccountingSupplierParty := TInvoiceAccountingParty.Create;
   AccountingCustomerParty := TInvoiceAccountingParty.Create;
   DeliveryInformation := TInvoiceDeliveryInformation.Create;
+  PayeeParty := TInvoicePayeeParty.Create;
   PaymentTermsType := iptt_None;
   Clear;
 end;
@@ -962,6 +982,7 @@ begin
   if Assigned(AccountingSupplierParty) then begin AccountingSupplierParty.Free; AccountingSupplierParty := nil; end;
   if Assigned(AccountingCustomerParty) then begin AccountingCustomerParty.Free; AccountingCustomerParty := nil; end;
   if Assigned(DeliveryInformation) then begin DeliveryInformation.Free; DeliveryInformation := nil; end;
+  if Assigned(PayeeParty) then begin PayeeParty.Free; PayeeParty := nil; end;
   inherited;
 end;
 
@@ -995,6 +1016,7 @@ begin
   AccountingSupplierParty.Clear;
   AccountingCustomerParty.Clear;
   DeliveryInformation.Clear;
+  PayeeParty.Clear;
   
   PaymentID := '';
   PaymentTypes.Clear;
@@ -2089,6 +2111,27 @@ begin
   LocationIdentifierSchemeID := '0088';
   Address.Clear;
   ActualDeliveryDate := 0;
+end;
+
+{ TInvoicePayeeParty }
+
+constructor TInvoicePayeeParty.Create;
+begin
+  Clear;
+end;
+
+procedure TInvoicePayeeParty.Clear;
+begin
+  Name := '';
+  Identifier := '';
+  IdentifierSchemeID := '';
+  LegalRegistrationID := '';
+  LegalRegistrationIDSchemeID := '';
+end;
+
+function TInvoicePayeeParty.IsEmpty: Boolean;
+begin
+  Result := (Name = '') and (Identifier = '') and (LegalRegistrationID = '');
 end;
 
 { TInvoiceLineItemAttributes }

@@ -13,7 +13,7 @@ program XRechnungZUGFeRDAdapterTest;
 {$ENDIF}
 
 uses
-  System.SysUtils, System.StrUtils, System.DateUtils, Winapi.ActiveX, intf.Invoice, intf.XRechnung;
+  System.SysUtils, System.StrUtils, System.DateUtils, System.IOUtils, Winapi.ActiveX, intf.Invoice, intf.XRechnung;
 
 const
   GL_XR = 'urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0';
@@ -117,6 +117,81 @@ begin
     EncodeDate(2026, 12, 30), iptt_CashDiscount1, 9, -1);
 end;
 
+//BG-10 aus den Golden-Files Zahlungsempfaenger-*: Factoring GmbH, GLN mit Schema 0088, HRB 12345
+procedure CheckPayee(const _CaseName : String; _Invoice : TInvoice);
+begin
+  Expect(_CaseName, 'BT-59', _Invoice.PayeeParty.Name = 'Factoring GmbH', _Invoice.PayeeParty.Name);
+  Expect(_CaseName, 'BT-60', _Invoice.PayeeParty.Identifier = '4000001000005', _Invoice.PayeeParty.Identifier);
+  Expect(_CaseName, 'BT-60-1', _Invoice.PayeeParty.IdentifierSchemeID = '0088', _Invoice.PayeeParty.IdentifierSchemeID);
+  Expect(_CaseName, 'BT-61', _Invoice.PayeeParty.LegalRegistrationID = 'HRB 12345', _Invoice.PayeeParty.LegalRegistrationID);
+  Expect(_CaseName, 'BT-61-1 leer', _Invoice.PayeeParty.LegalRegistrationIDSchemeID = '', _Invoice.PayeeParty.LegalRegistrationIDSchemeID);
+end;
+
+procedure TestPayeeGolden(const _RepoDir, _CaseName, _FileName : String);
+var
+  inv : TInvoice;
+  err : String;
+begin
+  inv := TInvoice.Create;
+  try
+    Expect(_CaseName + ' ' + _FileName, 'laden', TXRechnungInvoiceAdapter.LoadFromFile(inv,
+      _RepoDir + 'ValidXMLExamples' + PathDelim + _FileName, err), err);
+    CheckPayee(_CaseName + ' ' + _FileName, inv);
+  finally
+    inv.Free;
+  end;
+end;
+
+//UBL (eigener Reader): eine SEPA-Kennung beim Zahlungsempfaenger ist BT-90, nicht BT-60
+procedure TestPayeeSepaUbl(const _RepoDir : String);
+const
+  CASE_NAME = 'M UBL, SEPA-ID vor der GLN in cac:PayeeParty';
+var
+  inv : TInvoice;
+  xmlText, err : String;
+begin
+  xmlText := TFile.ReadAllText(_RepoDir + 'ValidXMLExamples' + PathDelim + 'Zahlungsempfaenger-ubl-30x.xml', TEncoding.UTF8);
+  xmlText := StringReplace(xmlText, '<cac:PayeeParty>', '<cac:PayeeParty><cac:PartyIdentification>' +
+    '<cbc:ID schemeID="SEPA">DE98ZZZ09999999999</cbc:ID></cac:PartyIdentification>', []);
+  inv := TInvoice.Create;
+  try
+    Expect(CASE_NAME, 'laden', TXRechnungInvoiceAdapter.LoadFromXMLStr(inv, xmlText, err), err);
+    CheckPayee(CASE_NAME, inv);
+    Expect(CASE_NAME, 'BT-90', inv.AccountingSupplierParty.BankAssignedCreditorIdentifier = 'DE98ZZZ09999999999',
+      inv.AccountingSupplierParty.BankAssignedCreditorIdentifier);
+  finally
+    inv.Free;
+  end;
+end;
+
+//Menge und Einzelpreis mit mehr als 4 Nachkommastellen (Issue #102). Ueber den Adapter kommen
+//sie gerundet an: die ZUGFeRD-Bibliothek fuehrt BilledQuantity und NetUnitPrice als Currency.
+//Haelt das in Documentation/ZUGFeRD-Support.md beschriebene Verhalten fest; scheitert dieser
+//Fall, weil die Werte ungerundet ankommen, gehoert die Doku angepasst.
+procedure TestDecimalPlacesViaAdapter(const _RepoDir : String);
+const
+  CASE_NAME = 'N Menge-Einzelpreis-Nachkommastellen-ciiEN16931-25.xml';
+var
+  inv : TInvoice;
+  err : String;
+begin
+  inv := TInvoice.Create;
+  try
+    Expect(CASE_NAME, 'laden', TXRechnungInvoiceAdapter.LoadFromFile(inv,
+      _RepoDir + 'ValidXMLExamples' + PathDelim + 'Menge-Einzelpreis-Nachkommastellen-ciiEN16931-25.xml', err), err);
+    Expect(CASE_NAME, 'zwei Positionen', inv.InvoiceLines.Count = 2, IntToStr(inv.InvoiceLines.Count));
+    if inv.InvoiceLines.Count < 2 then
+      exit;
+    //in der Datei: 2.123456987 kg zu 0.012345678
+    Expect(CASE_NAME, 'Menge auf 4 Stellen', Abs(inv.InvoiceLines[1].Quantity - 2.1235) < 1E-9,
+      FloatToStr(inv.InvoiceLines[1].Quantity));
+    Expect(CASE_NAME, 'Nettopreis auf 4 Stellen', Abs(inv.InvoiceLines[1].NetPriceAmount - 0.0123) < 1E-9,
+      FloatToStr(inv.InvoiceLines[1].NetPriceAmount));
+  finally
+    inv.Free;
+  end;
+end;
+
 procedure TestPaymentTerms;
 begin
   //10.11.2026 + 34 Tage = 14.12.2026, also nicht BT-9
@@ -168,6 +243,11 @@ begin
     TestGoldenSkonto2(IncludeTrailingPathDelimiter(ParamStr(1)), 'H', 'Gesamtbeispiel-Skonto2-ciiEN16931-25.xml');
     //EXTENDED: Nettoziel und zwei strukturierte Skontobloecke mit Basisdatum
     TestGoldenSkonto2(IncludeTrailingPathDelimiter(ParamStr(1)), 'K', 'Gesamtbeispiel-Skonto2-ciiextended-25.xml');
+    //BG-10 ueber den Adapter
+    TestPayeeGolden(IncludeTrailingPathDelimiter(ParamStr(1)), 'L', 'Zahlungsempfaenger-ciiEN16931-25.xml');
+    TestPayeeGolden(IncludeTrailingPathDelimiter(ParamStr(1)), 'L', 'Zahlungsempfaenger-ciiextended-25.xml');
+    TestPayeeSepaUbl(IncludeTrailingPathDelimiter(ParamStr(1)));
+    TestDecimalPlacesViaAdapter(IncludeTrailingPathDelimiter(ParamStr(1)));
   except
     on E: Exception do
     begin

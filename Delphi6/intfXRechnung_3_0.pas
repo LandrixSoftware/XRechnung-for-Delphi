@@ -321,11 +321,19 @@ begin
       InternalReadParty(_Invoice.AccountingCustomerParty,node);
     if TXRechnungXMLHelper.SelectNode(xml,'//cac:PayeeParty',node) then
     begin
-      if TXRechnungXMLHelper.SelectNode(node,'./cac:PartyIdentification/cbc:ID',node2) then
+      //schemeID SEPA ist die Glaeubiger-ID BT-90 (darf beim Zahlungsempfaenger statt beim
+      //Verkaeufer stehen), jede andere Kennung ist BT-60
+      if TXRechnungXMLHelper.SelectNodes(node,'./cac:PartyIdentification/cbc:ID',nodes) then
+      for i := 0 to nodes.length-1 do
+      if SameText(TXRechnungXMLHelper.SelectAttributeText(nodes.item[i],'schemeID'),'SEPA') then
       begin
-        if node2.attributes.getNamedItem('schemeID') <> nil then
-          _Invoice.PayeeParty.IdentifierSchemeID := node2.attributes.getNamedItem('schemeID').text;
-        _Invoice.PayeeParty.Identifier := node2.text;
+        if _Invoice.AccountingSupplierParty.BankAssignedCreditorIdentifier = '' then
+          _Invoice.AccountingSupplierParty.BankAssignedCreditorIdentifier := nodes.item[i].text;
+      end else
+      if _Invoice.PayeeParty.Identifier = '' then
+      begin
+        _Invoice.PayeeParty.IdentifierSchemeID := TXRechnungXMLHelper.SelectAttributeText(nodes.item[i],'schemeID');
+        _Invoice.PayeeParty.Identifier := nodes.item[i].text;
       end;
       _Invoice.PayeeParty.Name := TXRechnungXMLHelper.SelectNodeText(node,'./cac:PartyName/cbc:Name');
       if TXRechnungXMLHelper.SelectNode(node,'./cac:PartyLegalEntity/cbc:CompanyID',node2) then

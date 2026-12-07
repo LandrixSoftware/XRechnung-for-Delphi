@@ -2264,6 +2264,26 @@ begin
     _Invoice.DeliveryReceiptNumber := _InvoiceDescriptor.DespatchAdviceReferencedDocument.ID;
   if _InvoiceDescriptor.ReceivableSpecifiedTradeAccountingAccounts.Count > 0 then
     _Invoice.BuyerAccountingReference := _InvoiceDescriptor.ReceivableSpecifiedTradeAccountingAccounts[0].TradeAccountID;
+  //BG-10 Zahlungsempfaenger: BT-60 mit Schema aus ram:GlobalID, sonst aus ram:ID
+  if _InvoiceDescriptor.Payee <> nil then
+  begin
+    _Invoice.PayeeParty.Name := _InvoiceDescriptor.Payee.Name;
+    if (_InvoiceDescriptor.Payee.GlobalID <> nil) and (_InvoiceDescriptor.Payee.GlobalID.ID <> '') then
+    begin
+      _Invoice.PayeeParty.Identifier := _InvoiceDescriptor.Payee.GlobalID.ID;
+      if _InvoiceDescriptor.Payee.GlobalID.SchemeID.HasValue then
+        _Invoice.PayeeParty.IdentifierSchemeID := TEnumExtensions<TZUGFeRDGlobalIDSchemeIdentifiers>.EnumToString(_InvoiceDescriptor.Payee.GlobalID.SchemeID.Value);
+    end else
+    if _InvoiceDescriptor.Payee.ID <> nil then
+      _Invoice.PayeeParty.Identifier := _InvoiceDescriptor.Payee.ID.ID;
+    if (_InvoiceDescriptor.Payee.SpecifiedLegalOrganization <> nil) and
+       (_InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID <> nil) then
+    begin
+      _Invoice.PayeeParty.LegalRegistrationID := _InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID.ID;
+      if _InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID.SchemeID.HasValue then
+        _Invoice.PayeeParty.LegalRegistrationIDSchemeID := TEnumExtensions<TZUGFeRDGlobalIDSchemeIdentifiers>.EnumToString(_InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID.SchemeID.Value);
+    end;
+  end;
   //Seller
   if _InvoiceDescriptor.Seller <> nil then
   begin

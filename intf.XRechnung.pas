@@ -3003,6 +3003,27 @@ begin
     //BT-33 gibt es nur beim Verkaeufer
     _Invoice.AccountingCustomerParty.AdditionalLegalInformationSeller := '';
 
+    //BG-10 Zahlungsempfaenger: BT-60 mit Schema aus ram:GlobalID, sonst aus ram:ID
+    if _InvoiceDescriptor.Payee <> nil then
+    begin
+      _Invoice.PayeeParty.Name := _InvoiceDescriptor.Payee.Name; //BT-59
+      if (_InvoiceDescriptor.Payee.GlobalID <> nil) and (_InvoiceDescriptor.Payee.GlobalID.ID <> '') then
+      begin
+        _Invoice.PayeeParty.Identifier := _InvoiceDescriptor.Payee.GlobalID.ID; //BT-60
+        _Invoice.PayeeParty.IdentifierSchemeID :=
+          CodeFromEnum<TZUGFeRDGlobalIDSchemeIdentifiers>(_InvoiceDescriptor.Payee.GlobalID.SchemeID); //BT-60-1
+      end else
+      if _InvoiceDescriptor.Payee.ID <> nil then
+        _Invoice.PayeeParty.Identifier := _InvoiceDescriptor.Payee.ID.ID; //BT-60
+      if (_InvoiceDescriptor.Payee.SpecifiedLegalOrganization <> nil) and
+         (_InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID <> nil) then
+      begin
+        _Invoice.PayeeParty.LegalRegistrationID := _InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID.ID; //BT-61
+        _Invoice.PayeeParty.LegalRegistrationIDSchemeID :=
+          CodeFromEnum<TZUGFeRDGlobalIDSchemeIdentifiers>(_InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID.SchemeID); //BT-61-1
+      end;
+    end;
+
     if _InvoiceDescriptor.ShipTo <> nil then
     begin
       _Invoice.DeliveryInformation.Name := _InvoiceDescriptor.ShipTo.Name; //BT-70

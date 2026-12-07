@@ -777,7 +777,8 @@ type
     Name : String; //BT-59 Name des Zahlungsempfaengers
     //BT-60 Kennung des Zahlungsempfaengers
     //CII: ohne SchemeID als ram:ID, mit SchemeID als ram:GlobalID
-    //UBL: cac:PartyIdentification/cbc:ID, SchemeID optional (z.B. SEPA fuer die Glaeubiger-ID)
+    //UBL: cac:PartyIdentification/cbc:ID, SchemeID optional. Nicht SEPA: die Glaeubiger-ID (BT-90)
+    //gehoert nach AccountingSupplierParty.BankAssignedCreditorIdentifier
     Identifier : String;
     IdentifierSchemeID : String; //BT-60-1 optional, Werte aus ICD-Liste (ISO/IEC 6523), z.B. 0088 GLN
     LegalRegistrationID : String; //BT-61 Kennung der rechtlichen Registrierung (z.B. Handelsregisternummer)

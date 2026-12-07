@@ -2146,8 +2146,28 @@ end;
 class function TZUGFeRDInvoiceAdapter.LoadFromInvoiceDescriptor(
   _Invoice: TInvoice; _InvoiceDescriptor: TZUGFeRDInvoiceDescriptor;
   out _Error : String) : Boolean;
+
+  //Skontotage ab Rechnungsdatum wie im eigenen Reader: Basisdatum (MaturityDate,
+  //BT-X-282-0) + Tage, ohne Basisdatum die Tage selbst, ohne Tage das Datum.
+  //-1, wenn nichts davon vorhanden ist.
+  function DiscountDays(_Index : Integer) : Integer;
+  begin
+    Result := -1;
+    with _InvoiceDescriptor.PaymentTermsList[_Index] do
+    if DueDays.HasValue then
+    begin
+      if MaturityDate.HasValue then
+        Result := DaysBetween(Trunc(_Invoice.InvoiceIssueDate),Trunc(MaturityDate.Value)+DueDays.Value)
+      else
+        Result := DueDays.Value;
+    end else
+    if DueDate.HasValue then
+      Result := DaysBetween(Trunc(_Invoice.InvoiceIssueDate),Trunc(DueDate.Value));
+  end;
+
 var
   i,j : Integer;
+  lDated, lDays : Integer;
   firstDiscount : Boolean;
 begin
   Result := false;
@@ -2160,12 +2180,35 @@ begin
 
   _Invoice.InvoiceNumber := _InvoiceDescriptor.InvoiceNo;
   _Invoice.InvoiceIssueDate := _InvoiceDescriptor.InvoiceDate;
+  //Faelligkeitsdatum BT-9: bevorzugt aus der Zahlungsbedingung ohne Art (Nettoziel)
+  //mit Datum, sonst aus dem einzigen Eintrag mit Datum. Nicht ueber den Skontosatz auswaehlen:
+  //bei #SKONTO#-Zeilen haengt das gemeinsame BT-9 an einem Skonto-Eintrag
+  //(Tests/ZUGFeRDAdapter, Faelle C, D und G).
   _Invoice.InvoiceDueDate := 0;
   for i := 0 to _InvoiceDescriptor.PaymentTermsList.Count-1 do
-  if (_InvoiceDescriptor.PaymentTermsList[i].Percentage.Value = 0.0) then
+  if (not _InvoiceDescriptor.PaymentTermsList[i].PaymentTermsType.HasValue) and
+     _InvoiceDescriptor.PaymentTermsList[i].DueDate.HasValue then
   begin
     _Invoice.InvoiceDueDate := _InvoiceDescriptor.PaymentTermsList[i].DueDate.Value;
     break;
+  end;
+  if _Invoice.InvoiceDueDate = 0 then
+  begin
+    lDated := -1;
+    for i := 0 to _InvoiceDescriptor.PaymentTermsList.Count-1 do
+    if _InvoiceDescriptor.PaymentTermsList[i].DueDate.HasValue then
+    begin
+      if lDated >= 0 then
+      begin
+        //Mehrere Eintraege mit eigenem Datum (z.B. strukturierte Skontostufen):
+        //keines davon ist sicher das Nettoziel, BT-9 bleibt wie im eigenen Reader leer
+        lDated := -1;
+        break;
+      end;
+      lDated := i;
+    end;
+    if lDated >= 0 then
+      _Invoice.InvoiceDueDate := _InvoiceDescriptor.PaymentTermsList[lDated].DueDate.Value;
   end;
   _Invoice.InvoicePeriodStartDate := _InvoiceDescriptor.BillingPeriodStart;
   _Invoice.InvoicePeriodEndDate := _InvoiceDescriptor.BillingPeriodEnd;
@@ -2403,11 +2446,9 @@ begin
     if (_Invoice.PaymentTermsType in [iptt_None,iptt_Net]) then
     begin
       _Invoice.PaymentTermsType := iptt_CashDiscount1;
-      if _InvoiceDescriptor.PaymentTermsList[i].DueDate.HasValue then
-        _Invoice.PaymentTermCashDiscount1Days := DaysBetween(_Invoice.InvoiceIssueDate,_InvoiceDescriptor.PaymentTermsList[i].DueDate)
-      else
-      if _InvoiceDescriptor.PaymentTermsList[i].DueDays.HasValue then
-        _Invoice.PaymentTermCashDiscount1Days := Trunc(_InvoiceDescriptor.PaymentTermsList[i].DueDays.Value);
+      lDays := DiscountDays(i);
+      if lDays >= 0 then
+        _Invoice.PaymentTermCashDiscount1Days := lDays;
       _Invoice.PaymentTermCashDiscount1Percent := _InvoiceDescriptor.PaymentTermsList[i].Percentage;
       _Invoice.PaymentTermCashDiscount1Base := _InvoiceDescriptor.PaymentTermsList[i].BaseAmount;
       _Invoice.PaymentTermCashDiscount1ActualAmount := _InvoiceDescriptor.PaymentTermsList[i].ActualAmount;
@@ -2415,11 +2456,9 @@ begin
     if _Invoice.PaymentTermsType = iptt_CashDiscount1 then
     begin
       _Invoice.PaymentTermsType := iptt_CashDiscount2;
-      if _InvoiceDescriptor.PaymentTermsList[i].DueDate.HasValue then
-        _Invoice.PaymentTermCashDiscount2Days := DaysBetween(_Invoice.InvoiceIssueDate,_InvoiceDescriptor.PaymentTermsList[i].DueDate)
-      else
-      if _InvoiceDescriptor.PaymentTermsList[i].DueDays.HasValue then
-        _Invoice.PaymentTermCashDiscount2Days := Trunc(_InvoiceDescriptor.PaymentTermsList[i].DueDays.Value);
+      lDays := DiscountDays(i);
+      if lDays >= 0 then
+        _Invoice.PaymentTermCashDiscount2Days := lDays;
       _Invoice.PaymentTermCashDiscount2Percent := _InvoiceDescriptor.PaymentTermsList[i].Percentage;
       _Invoice.PaymentTermCashDiscount2Base := _InvoiceDescriptor.PaymentTermsList[i].BaseAmount;
       _Invoice.PaymentTermCashDiscount2ActualAmount := _InvoiceDescriptor.PaymentTermsList[i].ActualAmount;
@@ -2427,11 +2466,9 @@ begin
     if _Invoice.PaymentTermsType = iptt_CashDiscount2 then
     begin
       _Invoice.PaymentTermsType := iptt_CashDiscount3;
-      if _InvoiceDescriptor.PaymentTermsList[i].DueDate.HasValue then
-        _Invoice.PaymentTermCashDiscount3Days := DaysBetween(_Invoice.InvoiceIssueDate,_InvoiceDescriptor.PaymentTermsList[i].DueDate)
-      else
-      if _InvoiceDescriptor.PaymentTermsList[i].DueDays.HasValue then
-        _Invoice.PaymentTermCashDiscount3Days := Trunc(_InvoiceDescriptor.PaymentTermsList[i].DueDays.Value);
+      lDays := DiscountDays(i);
+      if lDays >= 0 then
+        _Invoice.PaymentTermCashDiscount3Days := lDays;
       _Invoice.PaymentTermCashDiscount3Percent := _InvoiceDescriptor.PaymentTermsList[i].Percentage;
       _Invoice.PaymentTermCashDiscount3Base := _InvoiceDescriptor.PaymentTermsList[i].BaseAmount;
       _Invoice.PaymentTermCashDiscount3ActualAmount := _InvoiceDescriptor.PaymentTermsList[i].ActualAmount;

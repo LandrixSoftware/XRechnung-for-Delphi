@@ -112,6 +112,7 @@ __recovery/
 # FreePascal-Test-Build-Ausgaben
 Tests/FreePascal/out/
 Tests/PdfExtract/out/
+Tests/ZUGFeRDAdapter/out/
 
 CLAUDE.md
 # Arbeitsliste und Erledigtes nur lokal (Nutzer 28.11.2026)

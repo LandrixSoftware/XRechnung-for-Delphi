@@ -240,8 +240,8 @@ Tagesnotierung, Basis je Datanorm-Rohstoffmerker) als `ItemAttributes`. Beispiel
 
 Ist der Zahlungsempfänger nicht der Verkäufer (z.B. bei Factoring), wird er in `TInvoice.PayeeParty`
 angegeben: `Name` (BT-59, Pflicht sobald BG-10 vorhanden ist, BR-17), `Identifier` mit optionalem
-`IdentifierSchemeID` (BT-60) und `LegalRegistrationID` mit optionalem `LegalRegistrationIDSchemeID`
-(BT-61). Geschrieben wird `cac:PayeeParty` (UBL) bzw. `ram:PayeeTradeParty` (CII) nur, wenn eines
+`IdentifierSchemeID` (BT-60) und `CompanyID` mit optionalem `CompanyIDSchemeID`
+(BT-61, benannt wie die Registernummer `CompanyID` bei Verkäufer und Käufer). Geschrieben wird `cac:PayeeParty` (UBL) bzw. `ram:PayeeTradeParty` (CII) nur, wenn eines
 der Felder belegt ist. In CII steht BT-60 ohne Schema in `ram:ID`, mit Schema in `ram:GlobalID`.
 Die Bankverbindung des Zahlungsempfängers kommt wie gewohnt in `PaymentTypes`, eine SEPA-Gläubiger-ID
 (BT-90) in `AccountingSupplierParty.BankAssignedCreditorIdentifier`, nicht in `PayeeParty`. Beim Lesen

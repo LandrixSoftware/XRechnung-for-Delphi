@@ -2745,8 +2745,8 @@ begin
   inv.PayeeParty.Name := 'Factoring GmbH'; //BT-59, Pflicht wenn BG-10 vorhanden (BR-17)
   inv.PayeeParty.Identifier := '4000001000005'; //BT-60 GLN
   inv.PayeeParty.IdentifierSchemeID := '0088'; //BT-60-1, ohne Schema in CII als ram:ID
-  inv.PayeeParty.LegalRegistrationID := 'HRB 12345'; //BT-61 Handelsregisternummer
-  inv.PayeeParty.LegalRegistrationIDSchemeID := ''; //BT-61-1 optional
+  inv.PayeeParty.CompanyID := 'HRB 12345'; //BT-61 Handelsregisternummer
+  inv.PayeeParty.CompanyIDSchemeID := ''; //BT-61-1 optional
 
   //Lieferdatum
   inv.DeliveryInformation.ActualDeliveryDate := TInvoiceTestCases.InvoicePeriodEndDate;

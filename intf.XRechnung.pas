@@ -3018,8 +3018,8 @@ begin
       if (_InvoiceDescriptor.Payee.SpecifiedLegalOrganization <> nil) and
          (_InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID <> nil) then
       begin
-        _Invoice.PayeeParty.LegalRegistrationID := _InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID.ID; //BT-61
-        _Invoice.PayeeParty.LegalRegistrationIDSchemeID :=
+        _Invoice.PayeeParty.CompanyID := _InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID.ID; //BT-61
+        _Invoice.PayeeParty.CompanyIDSchemeID :=
           CodeFromEnum<TZUGFeRDGlobalIDSchemeIdentifiers>(_InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID.SchemeID); //BT-61-1
       end;
     end;

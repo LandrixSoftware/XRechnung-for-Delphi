@@ -2279,9 +2279,9 @@ begin
     if (_InvoiceDescriptor.Payee.SpecifiedLegalOrganization <> nil) and
        (_InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID <> nil) then
     begin
-      _Invoice.PayeeParty.LegalRegistrationID := _InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID.ID;
+      _Invoice.PayeeParty.CompanyID := _InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID.ID;
       if _InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID.SchemeID.HasValue then
-        _Invoice.PayeeParty.LegalRegistrationIDSchemeID := TEnumExtensions<TZUGFeRDGlobalIDSchemeIdentifiers>.EnumToString(_InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID.SchemeID.Value);
+        _Invoice.PayeeParty.CompanyIDSchemeID := TEnumExtensions<TZUGFeRDGlobalIDSchemeIdentifiers>.EnumToString(_InvoiceDescriptor.Payee.SpecifiedLegalOrganization.ID.SchemeID.Value);
     end;
   end;
   //Seller

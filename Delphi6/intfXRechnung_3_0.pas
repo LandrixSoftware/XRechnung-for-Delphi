@@ -339,8 +339,8 @@ begin
       if TXRechnungXMLHelper.SelectNode(node,'./cac:PartyLegalEntity/cbc:CompanyID',node2) then
       begin
         if node2.attributes.getNamedItem('schemeID') <> nil then
-          _Invoice.PayeeParty.LegalRegistrationIDSchemeID := node2.attributes.getNamedItem('schemeID').text;
-        _Invoice.PayeeParty.LegalRegistrationID := node2.text;
+          _Invoice.PayeeParty.CompanyIDSchemeID := node2.attributes.getNamedItem('schemeID').text;
+        _Invoice.PayeeParty.CompanyID := node2.text;
       end;
     end;
     if TXRechnungXMLHelper.SelectNode(xml,'//cac:Delivery',node) then
@@ -1030,8 +1030,8 @@ begin
         if TXRechnungXMLHelper.SelectNode(node2,'./ram:SpecifiedLegalOrganization/ram:ID',node3) then
         begin
           if node3.attributes.getNamedItem('schemeID') <> nil then
-            _Invoice.PayeeParty.LegalRegistrationIDSchemeID := node3.attributes.getNamedItem('schemeID').text;
-          _Invoice.PayeeParty.LegalRegistrationID := node3.text;
+            _Invoice.PayeeParty.CompanyIDSchemeID := node3.attributes.getNamedItem('schemeID').text;
+          _Invoice.PayeeParty.CompanyID := node3.text;
         end;
       end;
       if TXRechnungXMLHelper.SelectNodes(nodeApplicableHeaderTradeAgreement,'.//ram:SpecifiedTradeSettlementPaymentMeans',nodes) then
@@ -1802,12 +1802,12 @@ begin
     end;
     if _Invoice.PayeeParty.Name <> '' then
       AddChild('cac:PartyName').AddChild('cbc:Name').Text := _Invoice.PayeeParty.Name;
-    if _Invoice.PayeeParty.LegalRegistrationID <> '' then
+    if _Invoice.PayeeParty.CompanyID <> '' then
     with AddChild('cac:PartyLegalEntity').AddChild('cbc:CompanyID') do
     begin
-      if _Invoice.PayeeParty.LegalRegistrationIDSchemeID <> '' then
-        Attributes['schemeID'] := _Invoice.PayeeParty.LegalRegistrationIDSchemeID;
-      Text := _Invoice.PayeeParty.LegalRegistrationID;
+      if _Invoice.PayeeParty.CompanyIDSchemeID <> '' then
+        Attributes['schemeID'] := _Invoice.PayeeParty.CompanyIDSchemeID;
+      Text := _Invoice.PayeeParty.CompanyID;
     end;
   end;
 
@@ -2708,12 +2708,12 @@ begin
         end;
         if _Invoice.PayeeParty.Name <> '' then
           AddChild('ram:Name').Text := _Invoice.PayeeParty.Name;
-        if _Invoice.PayeeParty.LegalRegistrationID <> '' then
+        if _Invoice.PayeeParty.CompanyID <> '' then
         with AddChild('ram:SpecifiedLegalOrganization').AddChild('ram:ID') do
         begin
-          if _Invoice.PayeeParty.LegalRegistrationIDSchemeID <> '' then
-            Attributes['schemeID'] := _Invoice.PayeeParty.LegalRegistrationIDSchemeID;
-          Text := _Invoice.PayeeParty.LegalRegistrationID;
+          if _Invoice.PayeeParty.CompanyIDSchemeID <> '' then
+            Attributes['schemeID'] := _Invoice.PayeeParty.CompanyIDSchemeID;
+          Text := _Invoice.PayeeParty.CompanyID;
         end;
       end;
       for i := 0 to _Invoice.PaymentTypes.Count-1 do

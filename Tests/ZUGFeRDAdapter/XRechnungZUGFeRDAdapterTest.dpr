@@ -123,8 +123,8 @@ begin
   Expect(_CaseName, 'BT-59', _Invoice.PayeeParty.Name = 'Factoring GmbH', _Invoice.PayeeParty.Name);
   Expect(_CaseName, 'BT-60', _Invoice.PayeeParty.Identifier = '4000001000005', _Invoice.PayeeParty.Identifier);
   Expect(_CaseName, 'BT-60-1', _Invoice.PayeeParty.IdentifierSchemeID = '0088', _Invoice.PayeeParty.IdentifierSchemeID);
-  Expect(_CaseName, 'BT-61', _Invoice.PayeeParty.LegalRegistrationID = 'HRB 12345', _Invoice.PayeeParty.LegalRegistrationID);
-  Expect(_CaseName, 'BT-61-1 leer', _Invoice.PayeeParty.LegalRegistrationIDSchemeID = '', _Invoice.PayeeParty.LegalRegistrationIDSchemeID);
+  Expect(_CaseName, 'BT-61', _Invoice.PayeeParty.CompanyID = 'HRB 12345', _Invoice.PayeeParty.CompanyID);
+  Expect(_CaseName, 'BT-61-1 leer', _Invoice.PayeeParty.CompanyIDSchemeID = '', _Invoice.PayeeParty.CompanyIDSchemeID);
 end;
 
 procedure TestPayeeGolden(const _RepoDir, _CaseName, _FileName : String);

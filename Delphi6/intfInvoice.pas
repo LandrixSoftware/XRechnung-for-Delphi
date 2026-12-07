@@ -763,8 +763,8 @@ type
     //gehoert nach AccountingSupplierParty.BankAssignedCreditorIdentifier
     Identifier : String;
     IdentifierSchemeID : String; //BT-60-1 optional, Werte aus ICD-Liste (ISO/IEC 6523), z.B. 0088 GLN
-    LegalRegistrationID : String; //BT-61 Kennung der rechtlichen Registrierung (z.B. Handelsregisternummer)
-    LegalRegistrationIDSchemeID : String; //BT-61-1 optional, Werte aus ICD-Liste (ISO/IEC 6523)
+    CompanyID : String; //BT-61 Kennung der rechtlichen Registrierung (z.B. Handelsregisternummer)
+    CompanyIDSchemeID : String; //BT-61-1 optional, Werte aus ICD-Liste (ISO/IEC 6523)
   public
     constructor Create;
     procedure Clear;
@@ -2035,13 +2035,13 @@ begin
   Name := '';
   Identifier := '';
   IdentifierSchemeID := '';
-  LegalRegistrationID := '';
-  LegalRegistrationIDSchemeID := '';
+  CompanyID := '';
+  CompanyIDSchemeID := '';
 end;
 
 function TInvoicePayeeParty.IsEmpty: Boolean;
 begin
-  Result := (Name = '') and (Identifier = '') and (LegalRegistrationID = '');
+  Result := (Name = '') and (Identifier = '') and (CompanyID = '');
 end;
 
 { TInvoiceLineItemAttributes }

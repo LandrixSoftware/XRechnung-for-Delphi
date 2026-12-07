@@ -243,8 +243,23 @@ angegeben: `Name` (BT-59, Pflicht sobald BG-10 vorhanden ist, BR-17), `Identifie
 `IdentifierSchemeID` (BT-60) und `LegalRegistrationID` mit optionalem `LegalRegistrationIDSchemeID`
 (BT-61). Geschrieben wird `cac:PayeeParty` (UBL) bzw. `ram:PayeeTradeParty` (CII) nur, wenn eines
 der Felder belegt ist. In CII steht BT-60 ohne Schema in `ram:ID`, mit Schema in `ram:GlobalID`.
-Die Bankverbindung des Zahlungsempfängers kommt wie gewohnt in `PaymentTypes`.
+Die Bankverbindung des Zahlungsempfängers kommt wie gewohnt in `PaymentTypes`, eine SEPA-Gläubiger-ID
+(BT-90) in `AccountingSupplierParty.BankAssignedCreditorIdentifier`, nicht in `PayeeParty`. Beim Lesen
+landet eine `cac:PayeeParty/cac:PartyIdentification/cbc:ID` mit `schemeID="SEPA"` dort.
 Beispiel: `TInvoiceTestCases.Zahlungsempfaenger`.
+
+### Menge und Einzelpreise mit vielen Nachkommastellen
+
+Menge (BT-129) und Einzelpreise (BT-146, BT-147, BT-148) sind `double` und werden ohne feste
+Stellenzahl geschrieben: höchstens 15 signifikante Stellen, Nullen am Ende gekürzt, mindestens 4
+Stellen bei der Menge und 2 bzw. 4 beim Preis (`0.175` → `0.1750`, `0.012345678` → `0.012345678`).
+Beträge wie BT-131 und alle Summen bleiben bei 2 Nachkommastellen.
+
+Bis Issue #102 waren die Preisfelder `Currency` und rundeten schon bei der Zuweisung auf 4 Stellen.
+Das macht die Bibliothek nicht mehr: `NetPriceAmount := 100/1.19` ergibt jetzt `84.0336134453782`.
+Wer Brutto, Rabatt und Netto selbst berechnet, rundet alle drei vor der Zuweisung auf dieselbe
+Stellenzahl, damit Brutto − Rabatt = Netto auch im geschriebenen Text aufgeht.
+Beispiel: `TInvoiceTestCases.MengeEinzelpreisNachkommastellen`.
 
 ## Rechnung lesen
 
@@ -294,6 +309,8 @@ in [Distribution/README.md](Distribution/README.md).
 - [Tests/FreePascal/](Tests/FreePascal/) – Schreib-Parität und Lese-Roundtrip unter FreePascal gegen
   dieselben 129 Dateien.
 - [Tests/PdfExtract/](Tests/PdfExtract/) – Test der PDF-Anhangsextraktion unter Delphi und FreePascal.
+- [Tests/ZUGFeRDAdapter/](Tests/ZUGFeRDAdapter/) – Test des optionalen ZUGFeRD-Lesepfads
+  (`ZUGFeRD_Support`, Delphi Win32/Win64): Zahlungsbedingungen, Zahlungsempfänger, Nachkommastellen.
 
 ## Sicherheit und Cyber Resilience Act / Security and Cyber Resilience Act
 

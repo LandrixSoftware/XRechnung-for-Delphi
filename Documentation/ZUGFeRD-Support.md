@@ -15,6 +15,11 @@ Dazu in [intf.XRechnung.pas](../intf.XRechnung.pas) den Schalter aktivieren:
 
 und das Verzeichnis von ZUGFeRD-for-Delphi in den Suchpfad aufnehmen.
 
+Unterschied zum eigenen Reader: Menge und Einzelpreise kommen über diesen Weg auf 4 Nachkommastellen
+gerundet an (`2.123456987` → `2.1235`), weil ZUGFeRD-for-Delphi sie als `Currency` führt. Der
+eigene Reader liest sie ungekürzt. Belegt in [Tests/ZUGFeRDAdapter](../Tests/ZUGFeRDAdapter/)
+(Fall N); dort auch die übrigen Prüfungen dieses Lesepfads.
+
 ## TZUGFeRDAdditionalContent
 
 Eine Instanz dieser Klasse kann man optional an `TXRechnungInvoiceAdapter.LoadFrom…()` übergeben.

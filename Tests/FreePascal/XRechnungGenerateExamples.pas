@@ -270,6 +270,15 @@ begin
   inv.Free;
 
   inv := TInvoice.Create;
+  TInvoiceTestCases.MengeEinzelpreisNachkommastellen(inv);
+  Sv(XRechnungVersion_30x_UBL,'Menge-Einzelpreis-Nachkommastellen-ubl-30x.xml');
+  Sv(ZUGFeRDEN16931Version_250,'Menge-Einzelpreis-Nachkommastellen-ciiEN16931-25.xml');
+  Sv(ZUGFeRDExtendedVersion_250,'Menge-Einzelpreis-Nachkommastellen-ciiextended-25.xml');
+  Sv(XRechnungVersion_30x_UNCEFACT,'Menge-Einzelpreis-Nachkommastellen-cii-30x.xml');
+  EA; Sv(PeppolBillingVersion_30,'Menge-Einzelpreis-Nachkommastellen-ubl-peppol.xml');
+  inv.Free;
+
+  inv := TInvoice.Create;
   TInvoiceTestCases.SammelrechnungLieferscheineJePosition(inv);
   Sv(ZUGFeRDExtendedVersion_250,'SammelrechnungLieferscheine-ciiextended-25.xml');
   Sv(ZUGFeRDEN16931Version_250,'SammelrechnungLieferscheine-ciiEN16931-25.xml');

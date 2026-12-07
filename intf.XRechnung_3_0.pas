@@ -363,8 +363,8 @@ begin
         _Invoice.DeliveryInformation.ActualDeliveryDate := TXRechnungHelper.DateFromStrUBLFormat(node2.text);
       if TXRechnungXMLHelper.SelectNode(node,'.//cac:DeliveryLocation/cbc:ID',node2) then
       begin
-        if node2.attributes.getNamedItem('schemeID') <> nil then
-          _Invoice.DeliveryInformation.LocationIdentifierSchemeID := node2.attributes.getNamedItem('schemeID').text;
+        //BT-71-1 ist optional: ohne schemeID kein Schema, nicht die Vorgabe 0088
+        _Invoice.DeliveryInformation.LocationIdentifierSchemeID := TXRechnungXMLHelper.SelectAttributeText(node2,'schemeID');
         _Invoice.DeliveryInformation.LocationIdentifier := node2.text;
       end;
       if TXRechnungXMLHelper.SelectNode(node,'.//cac:DeliveryLocation/cac:Address/cbc:StreetName',node2) then
@@ -974,10 +974,16 @@ begin
     begin
       if TXRechnungXMLHelper.SelectNode(nodeApplicableHeaderTradeAgreement,'.//ram:ShipToTradeParty',node2) then
       begin
+        //BT-71 mit Schema in ram:GlobalID, ohne Schema in ram:ID
         if TXRechnungXMLHelper.SelectNode(node2,'.//ram:GlobalID',node3) then
         begin
           if node3.attributes.getNamedItem('schemeID') <> nil then
             _Invoice.DeliveryInformation.LocationIdentifierSchemeID := node3.attributes.getNamedItem('schemeID').text;
+          _Invoice.DeliveryInformation.LocationIdentifier := node3.text;
+        end else
+        if TXRechnungXMLHelper.SelectNode(node2,'./ram:ID',node3) then
+        begin
+          _Invoice.DeliveryInformation.LocationIdentifierSchemeID := '';
           _Invoice.DeliveryInformation.LocationIdentifier := node3.text;
         end;
         _Invoice.DeliveryInformation.Name := TXRechnungXMLHelper.SelectNodeText(node2,'.//ram:Name');
@@ -1849,7 +1855,9 @@ begin
       if (_Invoice.DeliveryInformation.LocationIdentifier <> '') then
       with AddChild('cbc:ID') do
       begin
-        Attributes['schemeID'] := IfThen(_Invoice.DeliveryInformation.LocationIdentifierSchemeID = '','0088',_Invoice.DeliveryInformation.LocationIdentifierSchemeID);
+        //BT-71-1 ist optional: leeres Schema = ohne schemeID
+        if _Invoice.DeliveryInformation.LocationIdentifierSchemeID <> '' then
+          Attributes['schemeID'] := _Invoice.DeliveryInformation.LocationIdentifierSchemeID;
         Text := _Invoice.DeliveryInformation.LocationIdentifier;
       end;
       if (_Invoice.DeliveryInformation.Address.StreetName <> '') or
@@ -2622,11 +2630,17 @@ begin
       begin
         with AddChild('ram:ShipToTradeParty') do
         begin
+          //BT-71 mit Schema als ram:GlobalID, ohne Schema als ram:ID
           if _Invoice.DeliveryInformation.LocationIdentifier <> '' then
-          with AddChild('ram:GlobalID') do
           begin
-            Attributes['schemeID'] := IfThen(_Invoice.DeliveryInformation.LocationIdentifierSchemeID = '','0088',_Invoice.DeliveryInformation.LocationIdentifierSchemeID);
-            Text := _Invoice.DeliveryInformation.LocationIdentifier;
+            if _Invoice.DeliveryInformation.LocationIdentifierSchemeID = '' then
+              AddChild('ram:ID').Text := _Invoice.DeliveryInformation.LocationIdentifier
+            else
+            with AddChild('ram:GlobalID') do
+            begin
+              Attributes['schemeID'] := _Invoice.DeliveryInformation.LocationIdentifierSchemeID;
+              Text := _Invoice.DeliveryInformation.LocationIdentifier;
+            end;
           end;
           if _Invoice.DeliveryInformation.Name <> '' then
             AddChild('ram:Name').Text := _Invoice.DeliveryInformation.Name;

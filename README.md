@@ -248,6 +248,14 @@ Die Bankverbindung des Zahlungsempfängers kommt wie gewohnt in `PaymentTypes`, 
 landet eine `cac:PayeeParty/cac:PartyIdentification/cbc:ID` mit `schemeID="SEPA"` dort.
 Beispiel: `TInvoiceTestCases.Zahlungsempfaenger`.
 
+### Lieferort-Kennung ohne Schema (BT-71)
+
+`DeliveryInformation.LocationIdentifierSchemeID` steht nach `Clear` auf `0088` (GLN). Für eine
+Kennung, die zu keinem Schema gehört (z.B. eine interne Lieferstellennummer), das Schema leeren:
+UBL schreibt dann `cac:DeliveryLocation/cbc:ID` ohne `schemeID`, CII `ram:ShipToTradeParty/ram:ID`
+statt `ram:GlobalID`. Beim Lesen liefert eine Kennung ohne Schema ein leeres Schema, nicht `0088`.
+Beispiel: `TInvoiceTestCases.LieferortOhneSchema`.
+
 ### Menge und Einzelpreise mit vielen Nachkommastellen
 
 Menge (BT-129) und Einzelpreise (BT-146, BT-147, BT-148) sind `double` und werden ohne feste
@@ -304,10 +312,10 @@ in [Distribution/README.md](Distribution/README.md).
 - [Samples/](Samples/) – VCL-Demo zum Erzeugen, Validieren und Visualisieren. Die Testfälle in
   `XRechnungUnit2TestCases.pas` decken vom Minimalbeispiel bis zu Skonto, Differenzbesteuerung und
   Reverse-Charge alles ab, was die Bibliothek kann.
-- [ValidXMLExamples/](ValidXMLExamples/) – 129 aus diesen Testfällen erzeugte Rechnungen, alle gegen
+- [ValidXMLExamples/](ValidXMLExamples/) – 134 aus diesen Testfällen erzeugte Rechnungen, alle gegen
   den KoSIT-Validator geprüft (Schema, Schematron, Acceptance).
 - [Tests/FreePascal/](Tests/FreePascal/) – Schreib-Parität und Lese-Roundtrip unter FreePascal gegen
-  dieselben 129 Dateien.
+  dieselben 134 Dateien.
 - [Tests/PdfExtract/](Tests/PdfExtract/) – Test der PDF-Anhangsextraktion unter Delphi und FreePascal.
 - [Tests/ZUGFeRDAdapter/](Tests/ZUGFeRDAdapter/) – Test des optionalen ZUGFeRD-Lesepfads
   (`ZUGFeRD_Support`, Delphi Win32/Win64): Zahlungsbedingungen, Zahlungsempfänger, Nachkommastellen.

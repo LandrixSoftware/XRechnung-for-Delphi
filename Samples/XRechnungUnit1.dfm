@@ -249,7 +249,8 @@ object Form1: TForm1
       'Unterpositionen mehrstufig'
       'Metallzuschlag (Rohstoffe)'
       'Menge/Preis > 4 Nachkommast.'
-      'Zahlungsempfaenger (Factoring)')
+      'Zahlungsempfaenger (Factoring)'
+      'Lieferort ohne Schema (BT-71)')
     TabOrder = 15
   end
   object cbValidateWithJava: TCheckBox

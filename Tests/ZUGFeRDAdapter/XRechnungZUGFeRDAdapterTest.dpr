@@ -192,6 +192,25 @@ begin
   end;
 end;
 
+//BT-71 ohne Schema (Diskussion #105): CII schreibt ram:ID, die Fassade liefert ein leeres Schema
+procedure TestLocationWithoutScheme(const _RepoDir, _CaseName, _FileName : String);
+var
+  inv : TInvoice;
+  err : String;
+begin
+  inv := TInvoice.Create;
+  try
+    Expect(_CaseName + ' ' + _FileName, 'laden', TXRechnungInvoiceAdapter.LoadFromFile(inv,
+      _RepoDir + 'ValidXMLExamples' + PathDelim + _FileName, err), err);
+    Expect(_CaseName + ' ' + _FileName, 'BT-71', inv.DeliveryInformation.LocationIdentifier = 'LS-4711',
+      inv.DeliveryInformation.LocationIdentifier);
+    Expect(_CaseName + ' ' + _FileName, 'BT-71-1 leer', inv.DeliveryInformation.LocationIdentifierSchemeID = '',
+      inv.DeliveryInformation.LocationIdentifierSchemeID);
+  finally
+    inv.Free;
+  end;
+end;
+
 procedure TestPaymentTerms;
 begin
   //10.11.2026 + 34 Tage = 14.12.2026, also nicht BT-9
@@ -248,6 +267,11 @@ begin
     TestPayeeGolden(IncludeTrailingPathDelimiter(ParamStr(1)), 'L', 'Zahlungsempfaenger-ciiextended-25.xml');
     TestPayeeSepaUbl(IncludeTrailingPathDelimiter(ParamStr(1)));
     TestDecimalPlacesViaAdapter(IncludeTrailingPathDelimiter(ParamStr(1)));
+    //BT-71 ohne Schema: ueber den Adapter (EN16931, EXTENDED) und den eigenen Reader (XRechnung CII, UBL)
+    TestLocationWithoutScheme(IncludeTrailingPathDelimiter(ParamStr(1)), 'O', 'LieferortOhneSchema-ciiEN16931-25.xml');
+    TestLocationWithoutScheme(IncludeTrailingPathDelimiter(ParamStr(1)), 'O', 'LieferortOhneSchema-ciiextended-25.xml');
+    TestLocationWithoutScheme(IncludeTrailingPathDelimiter(ParamStr(1)), 'O', 'LieferortOhneSchema-cii-30x.xml');
+    TestLocationWithoutScheme(IncludeTrailingPathDelimiter(ParamStr(1)), 'O', 'LieferortOhneSchema-ubl-30x.xml');
   except
     on E: Exception do
     begin

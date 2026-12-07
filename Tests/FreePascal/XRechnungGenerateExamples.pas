@@ -313,6 +313,14 @@ begin
   Sv(XRechnungVersion_30x_UNCEFACT,'Zahlungsempfaenger-cii-30x.xml');
   EA; Sv(PeppolBillingVersion_30,'Zahlungsempfaenger-ubl-peppol.xml');
   inv.Free;
+  inv := TInvoice.Create;
+  TInvoiceTestCases.LieferortOhneSchema(inv);
+  Sv(XRechnungVersion_30x_UBL,'LieferortOhneSchema-ubl-30x.xml');
+  Sv(ZUGFeRDEN16931Version_250,'LieferortOhneSchema-ciiEN16931-25.xml');
+  Sv(ZUGFeRDExtendedVersion_250,'LieferortOhneSchema-ciiextended-25.xml');
+  Sv(XRechnungVersion_30x_UNCEFACT,'LieferortOhneSchema-cii-30x.xml');
+  EA; Sv(PeppolBillingVersion_30,'LieferortOhneSchema-ubl-peppol.xml');
+  inv.Free;
 end;
 
 end.

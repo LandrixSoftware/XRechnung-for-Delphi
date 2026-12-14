@@ -723,7 +723,7 @@ type
   public
     Name : String; //BT-28 Handelsname des Verkäufers wenn abweichend
     RegistrationName : String; //BT-27 Vollständiger Name der Verkäufers/Käufers (Firma)
-    CompanyID : String; //BT-30 Handelsregisternummer
+    CompanyID : String; //BT-30 Verkaeufer / BT-47 Kaeufer Handelsregisternummer
 
     Address : TInvoiceAddress;
 
@@ -742,7 +742,7 @@ type
     GlobalIdentifierSellerBuyerSchemeID : String; //BT-29-1, BT-46-1, Default 0088 (GLN), Werte 0021 : SWIFT, 0088 : EAN/GLN, 0060 : DUNS, 0177 : ODETTE
     BankAssignedCreditorIdentifier : String; //Glaeubiger-ID (BT-90)
 
-    VATCompanyID : String;   //BT-31 UStID
+    VATCompanyID : String;   //BT-31 Verkaeufer / BT-48 Kaeufer UStID
     VATCompanyNumber: String;//BT-32 Steuernummer
 
     ContactName : String;

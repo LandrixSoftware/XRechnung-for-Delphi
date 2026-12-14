@@ -12,8 +12,8 @@ Mustang, PDFtk oder Java.
 |---|:---:|:---:|
 | XRechnung 3.0.2 – UBL (Universal Business Language) | ja | ja |
 | XRechnung 3.0.2 – CII (Cross Industry Invoice) | ja | ja |
-| ZUGFeRD / Factur-X 2.5.2 – EN16931 | ja | ja |
-| ZUGFeRD / Factur-X 2.5.2 – EXTENDED | ja | ja |
+| ZUGFeRD 2.6 / Factur-X 1.10 – EN16931 (auch 2.5.2 / 1.09.2) | ja | ja |
+| ZUGFeRD 2.6 / Factur-X 1.10 – EXTENDED (auch 2.5.2 / 1.09.2) | ja | ja |
 | Peppol BIS Billing 3.0 | ja | ja |
 | ältere XRechnung (1.2 bis 2.3) und fremde EN16931-CIUS | – | ja |
 | ZUGFeRD 1.0 (`rsm:CrossIndustryDocument`) | – | – |

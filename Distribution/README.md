@@ -45,6 +45,9 @@ Es gibt zwei Visualisierungen, die das Skript in getrennte Verzeichnisse legt:
   (`H87 - piece` statt `H87`). In der Bibliothek `PeppolVisualize`/`PeppolVisualizeFile`.
 
 ## Historie
+- 14.12.2026 Update (ZUGFeRD 2.6 / Factur-X 1.10)\
+  https://github.com/LandrixSoftware/validator-configuration-zugferd/releases/download/validation-configuration-zugferd-2.6/validation-configuration-zugferd-2.6-2027-01-04.zip
+
 - 15.10.2026 Update\
   https://github.com/LandrixSoftware/validator-configuration-zugferd/releases/download/validation-configuration-zugferd-2.5.2/validation-configuration-zugferd-2.5.2-2026-10-15.zip\
   https://github.com/itplr-kosit/xrechnung-visualization/releases/download/v2026-10-13/xrechnung-3.0.2-visualization-2026-10-13.zip

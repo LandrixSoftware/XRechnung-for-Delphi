@@ -598,6 +598,18 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,PeppolBillingVersion_30,ValidXMLExamplesPath+'LieferortOhneSchema-ubl-peppol.xml');
   inv.Free;
 
+  //BG-6 ohne Telefon und E-Mail - unter XRechnung Pflicht (BR-DE-6/7), daher nur ZUGFeRD und Peppol
+  inv := TInvoice.Create;
+  TInvoiceTestCases.KontaktVerkaeuferOhneTelefonEmail(inv);
+  TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'KontaktVerkaeuferOhneTelefonEmail-ciiEN16931-25.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'KontaktVerkaeuferOhneTelefonEmail-ciiextended-25.xml');
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
+  TXRechnungInvoiceAdapter.SaveToFile(inv,PeppolBillingVersion_30,ValidXMLExamplesPath+'KontaktVerkaeuferOhneTelefonEmail-ubl-peppol.xml');
+  inv.Free;
+
   {$IFDEF USE_Valitool}
   Memo3.Clear;
 
@@ -976,6 +988,8 @@ begin
       28: TInvoiceTestCases.Zahlungsempfaenger(inv);
       //BT-71 Lieferort-Kennung ohne Schema
       29: TInvoiceTestCases.LieferortOhneSchema(inv);
+      //BG-6 ohne Telefon und E-Mail (nur ZUGFeRD und Peppol gueltig)
+      30: TInvoiceTestCases.KontaktVerkaeuferOhneTelefonEmail(inv);
       else ShowMessage('Hat einer was vergessen!');
     end;
 

@@ -321,6 +321,12 @@ begin
   Sv(XRechnungVersion_30x_UNCEFACT,'LieferortOhneSchema-cii-30x.xml');
   EA; Sv(PeppolBillingVersion_30,'LieferortOhneSchema-ubl-peppol.xml');
   inv.Free;
+  inv := TInvoice.Create;
+  TInvoiceTestCases.KontaktVerkaeuferOhneTelefonEmail(inv);
+  Sv(ZUGFeRDEN16931Version_250,'KontaktVerkaeuferOhneTelefonEmail-ciiEN16931-25.xml');
+  Sv(ZUGFeRDExtendedVersion_250,'KontaktVerkaeuferOhneTelefonEmail-ciiextended-25.xml');
+  EA; Sv(PeppolBillingVersion_30,'KontaktVerkaeuferOhneTelefonEmail-ubl-peppol.xml');
+  inv.Free;
 end;
 
 end.

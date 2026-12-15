@@ -1713,11 +1713,20 @@ begin
       if not (_Invoice.AccountingSupplierParty.AdditionalLegalInformationSeller = '') then
         AddChild('cbc:CompanyLegalForm').Text := _Invoice.AccountingSupplierParty.AdditionalLegalInformationSeller;
     end;
+    //XRechnung: Name, Telefon und E-Mail sind Pflicht (BR-DE-5/6/7) und werden immer geschrieben.
+    //Sonst (Peppol) nur belegte Felder schreiben, keine leeren Elemente.
+    if (_Profile = ipXRechnung) or
+       (_Invoice.AccountingSupplierParty.ContactName <> '') or
+       (_Invoice.AccountingSupplierParty.ContactTelephone <> '') or
+       (_Invoice.AccountingSupplierParty.ContactElectronicMail <> '') then
     with AddChild('cac:Contact') do
     begin
-      AddChild('cbc:Name').Text := _Invoice.AccountingSupplierParty.ContactName;
-      AddChild('cbc:Telephone').Text := _Invoice.AccountingSupplierParty.ContactTelephone;
-      AddChild('cbc:ElectronicMail').Text := _Invoice.AccountingSupplierParty.ContactElectronicMail;
+      if (_Profile = ipXRechnung) or (_Invoice.AccountingSupplierParty.ContactName <> '') then
+        AddChild('cbc:Name').Text := _Invoice.AccountingSupplierParty.ContactName;
+      if (_Profile = ipXRechnung) or (_Invoice.AccountingSupplierParty.ContactTelephone <> '') then
+        AddChild('cbc:Telephone').Text := _Invoice.AccountingSupplierParty.ContactTelephone;
+      if (_Profile = ipXRechnung) or (_Invoice.AccountingSupplierParty.ContactElectronicMail <> '') then
+        AddChild('cbc:ElectronicMail').Text := _Invoice.AccountingSupplierParty.ContactElectronicMail;
     end;
   end;
 
@@ -2442,11 +2451,20 @@ begin
             if _Invoice.AccountingSupplierParty.Name <> '' then
               AddChild('ram:TradingBusinessName').Text := _Invoice.AccountingSupplierParty.Name;
           end;
+        //XRechnung: Name, Telefon und E-Mail sind Pflicht (BR-DE-5/6/7) und werden immer geschrieben.
+        //Sonst nur belegte Felder schreiben, keine leeren Elemente.
+        if (_Profile = ipXRechnung) or
+           (_Invoice.AccountingSupplierParty.ContactName <> '') or
+           (_Invoice.AccountingSupplierParty.ContactTelephone <> '') or
+           (_Invoice.AccountingSupplierParty.ContactElectronicMail <> '') then
         with AddChild('ram:DefinedTradeContact') do
         begin
-          AddChild('ram:PersonName').Text := _Invoice.AccountingSupplierParty.ContactName;
-          AddChild('ram:TelephoneUniversalCommunication').AddChild('ram:CompleteNumber').Text := _Invoice.AccountingSupplierParty.ContactTelephone;
-          AddChild('ram:EmailURIUniversalCommunication').AddChild('ram:URIID').Text := _Invoice.AccountingSupplierParty.ContactElectronicMail;
+          if (_Profile = ipXRechnung) or (_Invoice.AccountingSupplierParty.ContactName <> '') then
+            AddChild('ram:PersonName').Text := _Invoice.AccountingSupplierParty.ContactName;
+          if (_Profile = ipXRechnung) or (_Invoice.AccountingSupplierParty.ContactTelephone <> '') then
+            AddChild('ram:TelephoneUniversalCommunication').AddChild('ram:CompleteNumber').Text := _Invoice.AccountingSupplierParty.ContactTelephone;
+          if (_Profile = ipXRechnung) or (_Invoice.AccountingSupplierParty.ContactElectronicMail <> '') then
+            AddChild('ram:EmailURIUniversalCommunication').AddChild('ram:URIID').Text := _Invoice.AccountingSupplierParty.ContactElectronicMail;
         end;
         with AddChild('ram:PostalTradeAddress') do
         begin

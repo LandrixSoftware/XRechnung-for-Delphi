@@ -256,6 +256,15 @@ UBL schreibt dann `cac:DeliveryLocation/cbc:ID` ohne `schemeID`, CII `ram:ShipTo
 statt `ram:GlobalID`. Beim Lesen liefert eine Kennung ohne Schema ein leeres Schema, nicht `0088`.
 Beispiel: `TInvoiceTestCases.LieferortOhneSchema`.
 
+### Kontakt des Verkäufers ohne Telefon oder E-Mail (BG-6)
+
+Unter XRechnung sind Name, Telefon und E-Mail des Verkäuferkontakts Pflicht (BR-DE-5/6/7); die
+Bibliothek schreibt sie dort immer. In ZUGFeRD/Factur-X und Peppol sind sie optional: Leere Felder
+(`ContactName`, `ContactTelephone`, `ContactElectronicMail`) werden dann weggelassen, sind alle
+drei leer, entfällt der Kontakt ganz (vorher entstanden leere Elemente). Peppol verlangt Telefon
+und E-Mail trotzdem, wenn Verkäufer und Käufer in Deutschland sitzen (DE-R-006/007).
+Beispiel: `TInvoiceTestCases.KontaktVerkaeuferOhneTelefonEmail`.
+
 ### Menge und Einzelpreise mit vielen Nachkommastellen
 
 Menge (BT-129) und Einzelpreise (BT-146, BT-147, BT-148) sind `double` und werden ohne feste
@@ -312,10 +321,10 @@ in [Distribution/README.md](Distribution/README.md).
 - [Samples/](Samples/) – VCL-Demo zum Erzeugen, Validieren und Visualisieren. Die Testfälle in
   `XRechnungUnit2TestCases.pas` decken vom Minimalbeispiel bis zu Skonto, Differenzbesteuerung und
   Reverse-Charge alles ab, was die Bibliothek kann.
-- [ValidXMLExamples/](ValidXMLExamples/) – 134 aus diesen Testfällen erzeugte Rechnungen, alle gegen
+- [ValidXMLExamples/](ValidXMLExamples/) – 137 aus diesen Testfällen erzeugte Rechnungen, alle gegen
   den KoSIT-Validator geprüft (Schema, Schematron, Acceptance).
 - [Tests/FreePascal/](Tests/FreePascal/) – Schreib-Parität und Lese-Roundtrip unter FreePascal gegen
-  dieselben 134 Dateien.
+  dieselben 137 Dateien.
 - [Tests/PdfExtract/](Tests/PdfExtract/) – Test der PDF-Anhangsextraktion unter Delphi und FreePascal.
 - [Tests/ZUGFeRDAdapter/](Tests/ZUGFeRDAdapter/) – Test des optionalen ZUGFeRD-Lesepfads
   (`ZUGFeRD_Support`, Delphi Win32/Win64): Zahlungsbedingungen, Zahlungsempfänger, Nachkommastellen.

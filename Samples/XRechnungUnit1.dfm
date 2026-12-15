@@ -250,7 +250,8 @@ object Form1: TForm1
       'Metallzuschlag (Rohstoffe)'
       'Menge/Preis > 4 Nachkommast.'
       'Zahlungsempfaenger (Factoring)'
-      'Lieferort ohne Schema (BT-71)')
+      'Lieferort ohne Schema (BT-71)'
+      'Kontakt ohne Tel./E-Mail (ZUGFeRD)')
     TabOrder = 15
   end
   object cbValidateWithJava: TCheckBox

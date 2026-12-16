@@ -43,7 +43,7 @@ var
 
   procedure EA;
   begin
-    inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+    inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
     inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
     inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
     inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';

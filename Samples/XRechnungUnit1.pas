@@ -214,7 +214,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Kleinunternehmerregelung-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Kleinunternehmerregelung-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Kleinunternehmerregelung-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -227,7 +227,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Paragr13b-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Paragr13b-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Paragr13b-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -240,7 +240,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Austauschteilesteuer-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Austauschteilesteuer-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Austauschteilesteuer-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -253,7 +253,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Differenzbesteuerung-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Differenzbesteuerung-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Differenzbesteuerung-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -266,7 +266,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'TitelPositionsgruppen-ciiextended-25.xml');
   //Unterpositionen gibt es in CII nur im Profil EXTENDED, nicht in XRechnung CII
   //TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'TitelPositionsgruppen-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -279,7 +279,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Gutschrift-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Gutschrift-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Gutschrift-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -292,7 +292,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Rechnungskorrektur-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Rechnungskorrektur-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Rechnungskorrektur-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -305,7 +305,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'MinimalbeispielB2BOhneLeitwegID-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'MinimalbeispielB2BOhneLeitwegID-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'MinimalbeispielB2BOhneLeitwegID-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -318,7 +318,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'PreiseinheitGroesser1-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'PreiseinheitGroesser1-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'PreiseinheitGroesser1-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -331,7 +331,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Lastschrift-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Lastschrift-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Lastschrift-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -344,7 +344,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'LieferungEUohneMehrwertsteuer-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'LieferungEUohneMehrwertsteuer-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'LieferungEUohneMehrwertsteuer-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -357,7 +357,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'PayPal-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'PayPal-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'PayPal-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -370,7 +370,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Kreditkarte-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Kreditkarte-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Kreditkarte-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -383,7 +383,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'LeistungszeitraumJePosition-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'LeistungszeitraumJePosition-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'LeistungszeitraumJePosition-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -393,7 +393,7 @@ begin
   inv := TInvoice.Create;
   TInvoiceTestCases.Gesamtbeispiel(inv,0,false,false,false,false);
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UBL,ValidXMLExamplesPath+'Gesamtbeispiel-ubl-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -409,7 +409,7 @@ begin
   inv := TInvoice.Create;
   TInvoiceTestCases.Gesamtbeispiel(inv,1,false,false,false,false);
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UBL,ValidXMLExamplesPath+'Gesamtbeispiel-Nettoziel-ubl-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -425,7 +425,7 @@ begin
   inv := TInvoice.Create;
   TInvoiceTestCases.Gesamtbeispiel(inv,2,false,false,false,false);
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UBL,ValidXMLExamplesPath+'Gesamtbeispiel-Skonto1-ubl-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -441,7 +441,7 @@ begin
   inv := TInvoice.Create;
   TInvoiceTestCases.Gesamtbeispiel(inv,3,false,false,false,false);
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UBL,ValidXMLExamplesPath+'Gesamtbeispiel-Skonto2-ubl-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -457,7 +457,7 @@ begin
   inv := TInvoice.Create;
   TInvoiceTestCases.Gesamtbeispiel(inv,0,true,true,true,true);
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UBL,ValidXMLExamplesPath+'Gesamtbeispiel-Alles-ubl-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -473,7 +473,7 @@ begin
   inv := TInvoice.Create;
   TInvoiceTestCases.Gesamtbeispiel(inv,3,true,true,true,true);
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UBL,ValidXMLExamplesPath+'Gesamtbeispiel-Alles-Skonto2-ubl-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -491,7 +491,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UBL,ValidXMLExamplesPath+'Vier-Nachkommastellen-ubl-30x.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Vier-Nachkommastellen-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Vier-Nachkommastellen-ciiextended-25.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -508,7 +508,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Basismenge-Nachkommastellen-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Basismenge-Nachkommastellen-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Basismenge-Nachkommastellen-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -521,7 +521,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Menge-Einzelpreis-Nachkommastellen-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Menge-Einzelpreis-Nachkommastellen-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Menge-Einzelpreis-Nachkommastellen-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -548,7 +548,7 @@ begin
   TInvoiceTestCases.UnterpositionenMehrstufig(inv);
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UBL,ValidXMLExamplesPath+'UnterpositionenMehrstufig-ubl-30x.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'UnterpositionenMehrstufig-ciiextended-25.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -563,7 +563,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Metallzuschlag-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Metallzuschlag-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Metallzuschlag-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -577,7 +577,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'Zahlungsempfaenger-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'Zahlungsempfaenger-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'Zahlungsempfaenger-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -591,7 +591,7 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'LieferortOhneSchema-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'LieferortOhneSchema-ciiextended-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'LieferortOhneSchema-cii-30x.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -603,7 +603,7 @@ begin
   TInvoiceTestCases.KontaktVerkaeuferOhneTelefonEmail(inv);
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'KontaktVerkaeuferOhneTelefonEmail-ciiEN16931-25.xml');
   TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'KontaktVerkaeuferOhneTelefonEmail-ciiextended-25.xml');
-  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
   inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
@@ -1030,7 +1030,7 @@ begin
     //die Endpoint-Testfaelle bringen ihre eigenen elektronischen Adressen mit
     if (version = PeppolBillingVersion_30) and (not _EndpointTestfall) then
     begin
-      inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874';
+      inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
       inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
       inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
       inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';

@@ -3319,7 +3319,7 @@ begin
   //BT-34 elektronische Adresse des Verkaeufers
   //https://docs.peppol.eu/poacc/billing/3.0/codelist/eas/
   if SchemeIDVerkaeufer = '0088' then
-    inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '9482348239847239874'
+    inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012'
   else
     inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := 'rechnung@example.org';
   inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := SchemeIDVerkaeufer;

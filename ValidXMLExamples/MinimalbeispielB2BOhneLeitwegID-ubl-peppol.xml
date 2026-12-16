@@ -15,7 +15,7 @@
   </cac:InvoicePeriod>
   <cac:AccountingSupplierParty>
     <cac:Party>
-      <cbc:EndpointID schemeID="0088">9482348239847239874</cbc:EndpointID>
+      <cbc:EndpointID schemeID="0088">4000001000012</cbc:EndpointID>
       <cac:PostalAddress>
         <cbc:CityName>Verkaeuferstadt</cbc:CityName>
         <cbc:PostalZone>01234</cbc:PostalZone>

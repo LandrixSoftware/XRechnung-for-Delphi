@@ -82,12 +82,12 @@ var
     _Invoiceline.Note := TXRechnungXMLHelper.SelectNodeText(_Node,'cbc:Note');
     if TXRechnungXMLHelper.SelectNode(_Node,'cbc:InvoicedQuantity',node) then
     begin
-      _Invoiceline.UnitCode := TXRechnungHelper.InvoiceUnitCodeFromStr(TXRechnungXMLHelper.SelectAttributeText(node,'unitCode'));
+      _Invoiceline.UnitCode := TXRechnungHelper.InvoiceUnitCodeFromStr(TXRechnungXMLHelper.SelectAttributeText(node,'unitCode'),_Invoiceline.UnitCodeText);
       _Invoiceline.Quantity := TXRechnungHelper.QuantityFromStr(node.text);
     end;
     if TXRechnungXMLHelper.SelectNode(_Node,'cbc:CreditedQuantity',node) then
     begin
-      _Invoiceline.UnitCode := TXRechnungHelper.InvoiceUnitCodeFromStr(TXRechnungXMLHelper.SelectAttributeText(node,'unitCode'));
+      _Invoiceline.UnitCode := TXRechnungHelper.InvoiceUnitCodeFromStr(TXRechnungXMLHelper.SelectAttributeText(node,'unitCode'),_Invoiceline.UnitCodeText);
       _Invoiceline.Quantity := TXRechnungHelper.QuantityFromStr(node.text);
     end;
     if TXRechnungXMLHelper.SelectNode(_Node,'cbc:LineExtensionAmount',node) then
@@ -163,7 +163,7 @@ var
     _Invoiceline.NetPriceAmount := TXRechnungHelper.UnitPriceAmountFromStr(TXRechnungXMLHelper.SelectNodeText(_Node,'cac:Price/cbc:PriceAmount'));
     if TXRechnungXMLHelper.SelectNode(_Node,'cac:Price/cbc:BaseQuantity',node) then
     begin
-      _Invoiceline.BaseQuantityUnitCode := TXRechnungHelper.InvoiceUnitCodeFromStr(TXRechnungXMLHelper.SelectAttributeText(node,'unitCode'));
+      _Invoiceline.BaseQuantityUnitCode := TXRechnungHelper.InvoiceUnitCodeFromStr(TXRechnungXMLHelper.SelectAttributeText(node,'unitCode'),_Invoiceline.BaseQuantityUnitCodeText);
       _Invoiceline.BaseQuantity := TXRechnungHelper.FloatFromStr(node.text);
     end;
     if TXRechnungXMLHelper.SelectNode(_Node,'cac:Price/cac:AllowanceCharge',node) then
@@ -682,7 +682,7 @@ var
         _Invoiceline.NetPriceAmount := TXRechnungHelper.UnitPriceAmountFromStr(TXRechnungXMLHelper.SelectNodeText(node3,'.//ram:ChargeAmount'));
         if TXRechnungXMLHelper.SelectNode(node3,'.//ram:BasisQuantity',node) then
         begin
-          _Invoiceline.BaseQuantityUnitCode := TXRechnungHelper.InvoiceUnitCodeFromStr(TXRechnungXMLHelper.SelectAttributeText(node,'unitCode'));
+          _Invoiceline.BaseQuantityUnitCode := TXRechnungHelper.InvoiceUnitCodeFromStr(TXRechnungXMLHelper.SelectAttributeText(node,'unitCode'),_Invoiceline.BaseQuantityUnitCodeText);
           _Invoiceline.BaseQuantity := TXRechnungHelper.FloatFromStr(node.text);
         end;
       end;
@@ -691,7 +691,7 @@ var
     begin
       if TXRechnungXMLHelper.SelectNode(node2,'.//ram:BilledQuantity',node) then
       begin
-        _Invoiceline.UnitCode := TXRechnungHelper.InvoiceUnitCodeFromStr(TXRechnungXMLHelper.SelectAttributeText(node,'unitCode'));
+        _Invoiceline.UnitCode := TXRechnungHelper.InvoiceUnitCodeFromStr(TXRechnungXMLHelper.SelectAttributeText(node,'unitCode'),_Invoiceline.UnitCodeText);
         _Invoiceline.Quantity := TXRechnungHelper.QuantityFromStr(node.text);
       end;
       //nur EXTENDED, wird aber unabhaengig vom Profil gelesen
@@ -1352,7 +1352,7 @@ var
       _Node.AddChild('cbc:Note').Text := _Invoiceline.Note;
     with _Node.AddChild('cbc:'+IfThen(_Invoice.InvoiceTypeCode = itc_CreditNote,'CreditedQuantity','InvoicedQuantity')) do
     begin
-      Attributes['unitCode'] := TXRechnungHelper.InvoiceUnitCodeToStr(_Invoiceline.UnitCode);
+      Attributes['unitCode'] := TXRechnungHelper.InvoiceUnitCodeToStr(_Invoiceline.UnitCode,_Invoiceline.UnitCodeText);
       Text := TXRechnungHelper.QuantityToStr(_Invoiceline.Quantity);
     end;
     with _Node.AddChild('cbc:LineExtensionAmount') do
@@ -1468,7 +1468,7 @@ var
       if (_Invoiceline.BaseQuantity <> 0) and (_Invoiceline.BaseQuantityUnitCode <> iuc_None) then
       with AddChild('cbc:BaseQuantity') do
       begin
-        Attributes['unitCode'] := TXRechnungHelper.InvoiceUnitCodeToStr(_Invoiceline.BaseQuantityUnitCode);
+        Attributes['unitCode'] := TXRechnungHelper.InvoiceUnitCodeToStr(_Invoiceline.BaseQuantityUnitCode,_Invoiceline.BaseQuantityUnitCodeText);
         Text := TXRechnungHelper.BaseQuantityToStr(_Invoiceline.BaseQuantity);
       end;
       if (_Invoiceline.GrossPriceAmount <> 0) then
@@ -2236,7 +2236,7 @@ var
         if (_Invoiceline.BaseQuantity <> 0) and (_Invoiceline.BaseQuantityUnitCode <> iuc_None) then
         with AddChild('ram:BasisQuantity') do
         begin
-          Attributes['unitCode'] := TXRechnungHelper.InvoiceUnitCodeToStr(_Invoiceline.BaseQuantityUnitCode);
+          Attributes['unitCode'] := TXRechnungHelper.InvoiceUnitCodeToStr(_Invoiceline.BaseQuantityUnitCode,_Invoiceline.BaseQuantityUnitCodeText);
           Text := TXRechnungHelper.BaseQuantityToStr(_Invoiceline.BaseQuantity);
         end;
         with AddChild('ram:AppliedTradeAllowanceCharge') do //auch wenn DiscountOnTheGrossPrice 0 ist ausgeben
@@ -2253,7 +2253,7 @@ var
         if (_Invoiceline.BaseQuantity <> 0) and (_Invoiceline.BaseQuantityUnitCode <> iuc_None) then
         with AddChild('ram:BasisQuantity') do
         begin
-          Attributes['unitCode'] := TXRechnungHelper.InvoiceUnitCodeToStr(_Invoiceline.BaseQuantityUnitCode);
+          Attributes['unitCode'] := TXRechnungHelper.InvoiceUnitCodeToStr(_Invoiceline.BaseQuantityUnitCode,_Invoiceline.BaseQuantityUnitCodeText);
           Text := TXRechnungHelper.BaseQuantityToStr(_Invoiceline.BaseQuantity);
         end;
       end;
@@ -2262,7 +2262,7 @@ var
     begin
       with AddChild('ram:BilledQuantity') do
       begin
-        Attributes['unitCode'] := TXRechnungHelper.InvoiceUnitCodeToStr(_Invoiceline.UnitCode);
+        Attributes['unitCode'] := TXRechnungHelper.InvoiceUnitCodeToStr(_Invoiceline.UnitCode,_Invoiceline.UnitCodeText);
         Text := TXRechnungHelper.QuantityToStr(_Invoiceline.Quantity);
       end;
       //Lieferangaben je Position gibt es nur im Profil EXTENDED, Reihenfolge laut XSD:

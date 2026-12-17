@@ -64,6 +64,7 @@ type
     class procedure Zahlungsempfaenger(inv : TInvoice); //BG-10 abweichender Zahlungsempfaenger (Factoring)
     class procedure LieferortOhneSchema(inv : TInvoice); //BT-71 Lieferort-Kennung ohne Schema (Diskussion #105)
     class procedure KontaktVerkaeuferOhneTelefonEmail(inv : TInvoice); //BG-6 ohne BT-42/BT-43, nur ZUGFeRD und Peppol
+    class procedure MengeneinheitAlsText(inv : TInvoice); //BT-130/BT-150 Einheiten ausserhalb von TInvoiceUnitCode (PR #106)
     class procedure MinimalbeispielB2BOhneLeitwegID(inv : TInvoice);
     class procedure Rechnungskorrektur(inv : TInvoice);
     class procedure Gutschrift(inv : TInvoice);
@@ -2998,6 +2999,117 @@ begin
   inv.ChargeTotalAmount := 0; //Zuschlaege
   inv.PrepaidAmount := 0; //Anzahlungen
   inv.PayableAmount := 428.40;      //Summe Zahlbar MwSt
+end;
+
+class procedure TInvoiceTestCases.MengeneinheitAlsText(inv: TInvoice);
+begin
+  inv.InvoiceNumber := 'R2020-0815';
+  inv.InvoiceIssueDate := TInvoiceTestCases.InvoiceIssueDate;          //Rechnungsdatum
+  inv.InvoiceDueDate := TInvoiceTestCases.InvoiceDueDate;         //Faelligkeitsdatum
+  inv.InvoicePeriodStartDate := TInvoiceTestCases.InvoicePeriodStartDate;
+  inv.InvoicePeriodEndDate := TInvoiceTestCases.InvoicePeriodEndDate;
+  inv.InvoiceTypeCode := TInvoiceTypeCode.itc_CommercialInvoice; //Schlussrechnung
+  inv.InvoiceCurrencyCode := 'EUR';
+  inv.TaxCurrencyCode := 'EUR';
+  inv.BuyerReference := TInvoiceEmptyLeitwegID.NON_EXISTENT; //B2B ohne Leitweg-ID
+  with inv.Notes.AddNote do //Sollte ausgefuellt werden
+  begin
+    Content := 'Geschaeftsfuehrer Herr Meier - HRB 789';
+    SubjectCode := insc_REG;
+  end;
+
+  inv.AccountingSupplierParty.Name := '';
+  inv.AccountingSupplierParty.RegistrationName := 'Verkaeufername'; //Sollte ausgefuellt werden
+  inv.AccountingSupplierParty.CompanyID :=  '';
+  inv.AccountingSupplierParty.Address.StreetName := 'Verkaeuferstrasse 1';
+  inv.AccountingSupplierParty.Address.City := 'Verkaeuferstadt';
+  inv.AccountingSupplierParty.Address.PostalZone := '01234';
+  inv.AccountingSupplierParty.Address.CountryCode := 'DE';
+  inv.AccountingSupplierParty.VATCompanyID := 'DE123456788';
+  inv.AccountingSupplierParty.VATCompanyNumber := '222/111/4444';
+  inv.AccountingSupplierParty.ContactName := 'Meier';
+  inv.AccountingSupplierParty.ContactTelephone := '030 0815';
+  inv.AccountingSupplierParty.ContactElectronicMail := 'meier@company.com';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := 'antwortaufrechnung@company.com';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := 'EM';
+
+  inv.AccountingCustomerParty.Name := '';
+  inv.AccountingCustomerParty.RegistrationName := 'Kaeufername'; //Sollte ausgefuellt werden
+  inv.AccountingCustomerParty.CompanyID :=  'HRB 456';
+  inv.AccountingCustomerParty.Address.StreetName := 'Kaeuferstrasse 1';
+  inv.AccountingCustomerParty.Address.City := 'Kaeuferstadt';
+  inv.AccountingCustomerParty.Address.PostalZone := '05678';
+  inv.AccountingCustomerParty.Address.CountryCode := 'DE';
+  inv.AccountingCustomerParty.VATCompanyID := 'DE123456788';
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'antwortaufrechnung@kunde.de'; //BT-49
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := 'EM';
+
+  //Lieferdatum
+  inv.DeliveryInformation.ActualDeliveryDate := TInvoiceTestCases.InvoicePeriodEndDate;
+
+  inv.PaymentID := 'Verwendungszweck ...R2020-0815';
+  with inv.PaymentTypes.AddPaymentType do
+  begin
+    PaymentMeansCode := ipmc_SEPACreditTransfer; //Ueberweisung
+    FinancialAccount := 'DE75512108001245126199'; //dies ist eine nicht existerende aber valide IBAN als test dummy
+    FinancialAccountName := 'Verkaeufername';
+  end;
+
+  inv.PaymentTermsType := iptt_None;
+
+  //Mengeneinheiten, die TInvoiceUnitCode nicht kennt, werden als Text uebergeben.
+  //Ist UnitCodeText bzw. BaseQuantityUnitCodeText gesetzt, wird dieser Code statt des
+  //Enum-Werts geschrieben; der Enum-Wert darf dann iuc_None bleiben.
+  with inv.InvoiceLines.AddInvoiceLine do
+  begin
+    ID := '01'; //Positionsnummer
+    Name := 'Wartung Serveranlage'; //Kurztext
+    Quantity := 3; //Menge
+    UnitCode := TInvoiceUnitCode.iuc_None;
+    UnitCodeText := 'E48'; //BT-130 service unit (UN/ECE Rec 20)
+    TaxPercent := 19.0; //MwSt
+    TaxCategory := TInvoiceDutyTaxFeeCategoryCode.idtfcc_S_StandardRate;
+    GrossPriceAmount := 120; //Brutto-Einzelpreis
+    DiscountOnTheGrossPrice := 0;
+    NetPriceAmount := 120; //Netto-Einzelpreis
+    BaseQuantity := 1; //Preiseinheit
+    BaseQuantityUnitCode := TInvoiceUnitCode.iuc_None;
+    BaseQuantityUnitCodeText := 'E48'; //BT-150, auch ohne Enum-Wert
+    LineAmount := 360;
+  end;
+  with inv.InvoiceLines.AddInvoiceLine do
+  begin
+    ID := '02'; //Positionsnummer
+    Name := 'Schrauben M6, Karton'; //Kurztext
+    Quantity := 2; //Menge
+    UnitCode := TInvoiceUnitCode.iuc_None;
+    UnitCodeText := 'XBX'; //BT-130 box (UN/ECE Rec 21 mit X davor)
+    TaxPercent := 19.0; //MwSt
+    TaxCategory := TInvoiceDutyTaxFeeCategoryCode.idtfcc_S_StandardRate;
+    GrossPriceAmount := 25; //Brutto-Einzelpreis
+    DiscountOnTheGrossPrice := 0;
+    NetPriceAmount := 25; //Netto-Einzelpreis
+    BaseQuantity := 0; //Preiseinheit
+    BaseQuantityUnitCode := TInvoiceUnitCode.iuc_None; //Preiseinheit Mengeneinheit
+    LineAmount := 50;
+  end;
+
+  inv.TaxAmountTotal := 77.90; //Summe der gesamten MwSt
+  with inv.TaxAmountSubtotals.AddTaxAmount do
+  begin
+    TaxPercent := 19.0;
+    TaxCategory := TInvoiceDutyTaxFeeCategoryCode.idtfcc_S_StandardRate;
+    TaxableAmount := 410.0;
+    TaxAmount := 77.90;
+  end;
+
+  inv.LineAmount := 410.0;         //Summe
+  inv.TaxExclusiveAmount := 410.00; //Summe ohne MwSt
+  inv.TaxInclusiveAmount := 487.90; //Summe inkl MwSt
+  inv.AllowanceTotalAmount := 0; //Abzuege
+  inv.ChargeTotalAmount := 0; //Zuschlaege
+  inv.PrepaidAmount := 0; //Anzahlungen
+  inv.PayableAmount := 487.90;      //Summe Zahlbar MwSt
 end;
 
 class procedure TInvoiceTestCases.VierNachkommastellen(inv: TInvoice);

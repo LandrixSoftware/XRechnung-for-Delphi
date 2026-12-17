@@ -1465,7 +1465,7 @@ var
         Attributes['currencyID'] := _Invoice.TaxCurrencyCode;
         Text := TXRechnungHelper.UnitPriceAmountToStr(_Invoiceline.NetPriceAmount);
       end;
-      if (_Invoiceline.BaseQuantity <> 0) and (_Invoiceline.BaseQuantityUnitCode <> iuc_None) then
+      if (_Invoiceline.BaseQuantity <> 0) and ((_Invoiceline.BaseQuantityUnitCode <> iuc_None) or (_Invoiceline.BaseQuantityUnitCodeText <> '')) then
       with AddChild('cbc:BaseQuantity') do
       begin
         Attributes['unitCode'] := TXRechnungHelper.InvoiceUnitCodeToStr(_Invoiceline.BaseQuantityUnitCode,_Invoiceline.BaseQuantityUnitCodeText);
@@ -2233,7 +2233,7 @@ var
       with AddChild('ram:GrossPriceProductTradePrice') do
       begin
         AddChild('ram:ChargeAmount').Text := TXRechnungHelper.UnitPriceAmountToStr(_Invoiceline.GrossPriceAmount);
-        if (_Invoiceline.BaseQuantity <> 0) and (_Invoiceline.BaseQuantityUnitCode <> iuc_None) then
+        if (_Invoiceline.BaseQuantity <> 0) and ((_Invoiceline.BaseQuantityUnitCode <> iuc_None) or (_Invoiceline.BaseQuantityUnitCodeText <> '')) then
         with AddChild('ram:BasisQuantity') do
         begin
           Attributes['unitCode'] := TXRechnungHelper.InvoiceUnitCodeToStr(_Invoiceline.BaseQuantityUnitCode,_Invoiceline.BaseQuantityUnitCodeText);
@@ -2250,7 +2250,7 @@ var
       with AddChild('ram:NetPriceProductTradePrice') do
       begin
         AddChild('ram:ChargeAmount').Text := TXRechnungHelper.UnitPriceAmountToStr(_Invoiceline.NetPriceAmount);
-        if (_Invoiceline.BaseQuantity <> 0) and (_Invoiceline.BaseQuantityUnitCode <> iuc_None) then
+        if (_Invoiceline.BaseQuantity <> 0) and ((_Invoiceline.BaseQuantityUnitCode <> iuc_None) or (_Invoiceline.BaseQuantityUnitCodeText <> '')) then
         with AddChild('ram:BasisQuantity') do
         begin
           Attributes['unitCode'] := TXRechnungHelper.InvoiceUnitCodeToStr(_Invoiceline.BaseQuantityUnitCode,_Invoiceline.BaseQuantityUnitCodeText);

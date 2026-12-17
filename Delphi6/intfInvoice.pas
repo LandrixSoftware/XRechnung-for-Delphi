@@ -597,6 +597,11 @@ type
     Description : String; //BG-31, BT-154 Laengere Beschreibung
     Quantity : double; //BT-129 Menge
     UnitCode : TInvoiceUnitCode; //BT-130 Mengeneinheit
+    //BT-130 Code der Mengeneinheit als Text (UN/ECE Rec 20, Rec 21 mit X davor) fuer Einheiten,
+    //die TInvoiceUnitCode nicht kennt, z.B. E48. Nicht leer: beim Schreiben wird dieser Code
+    //statt UnitCode ausgegeben. Beim Lesen wird er gesetzt, wenn TInvoiceUnitCode den Code der
+    //Datei nicht kennt, UnitCode ist dann wie bisher iuc_one. Der Code wird nicht geprueft.
+    UnitCodeText : String;
     SellersItemIdentification : String; //BG-31, BT-155 Artikelnummer, vom Verkaeufer vergeben
     BuyersItemIdentification : String; //BG-31, BT-156 Artikelkennung, vom Kaeufer vergeben
     OrderNumber : String; //BT-X-21 Bestellnummer vom Kaeufer - Nur ZUGFeRD/Factur-X
@@ -612,6 +617,7 @@ type
     NetPriceAmount : double; //BG-29, BT-146 Netto-Einzelpreis
     BaseQuantity : double; //BG-29, BT-149 Preiseinheit
     BaseQuantityUnitCode : TInvoiceUnitCode; //BG-29, BT-150 Preiseinheit Mengeneinheit
+    BaseQuantityUnitCodeText : String; //BG-29, BT-150 als Text, siehe UnitCodeText
     LineAmount : Currency; //BT-131 Gesamtbetrag des Postens ohne MwSt
     AllowanceCharges : TInvoiceAllowanceCharges; // BG-27 (BT-136..BT-140) und BG-28 (BT-141..BT-145)
     InvoiceLinePeriodStartDate : TDate; //BG-26, BT-134 Leistungszeitraum Beginn

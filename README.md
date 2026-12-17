@@ -265,6 +265,20 @@ drei leer, entfällt der Kontakt ganz (vorher entstanden leere Elemente). Peppol
 und E-Mail trotzdem, wenn Verkäufer und Käufer in Deutschland sitzen (DE-R-006/007).
 Beispiel: `TInvoiceTestCases.KontaktVerkaeuferOhneTelefonEmail`.
 
+### Mengeneinheiten außerhalb von TInvoiceUnitCode (BT-130, BT-150)
+
+`TInvoiceUnitCode` kennt nur eine Auswahl der Einheiten aus UN/ECE Rec 20 und Rec 21. Für jede
+andere Einheit (z.B. `E48` service unit, `XBX` box) gibt es `TInvoiceLine.UnitCodeText` und
+`TInvoiceLine.BaseQuantityUnitCodeText`: Ist der Text gesetzt, wird er statt des Enum-Werts
+geschrieben; der Enum-Wert darf dann `iuc_None` bleiben. Die Bibliothek prüft den Code nicht
+gegen die Codeliste (BR-CL-23).
+
+Beim Lesen landet ein Code, den `TInvoiceUnitCode` nicht kennt, in diesen Feldern; `UnitCode`
+bzw. `BaseQuantityUnitCode` ist dann wie bisher `iuc_one` (C62). Wer eingehende Rechnungen
+auswertet, sollte daher zuerst den Text prüfen. Beim Weiterverarbeiten gilt: Der Text hat
+Vorrang, wer die Einheit über das Enum ändern will, muss den Text leeren.
+Beispiel: `TInvoiceTestCases.MengeneinheitAlsText`.
+
 ### Menge und Einzelpreise mit vielen Nachkommastellen
 
 Menge (BT-129) und Einzelpreise (BT-146, BT-147, BT-148) sind `double` und werden ohne feste
@@ -321,13 +335,14 @@ in [Distribution/README.md](Distribution/README.md).
 - [Samples/](Samples/) – VCL-Demo zum Erzeugen, Validieren und Visualisieren. Die Testfälle in
   `XRechnungUnit2TestCases.pas` decken vom Minimalbeispiel bis zu Skonto, Differenzbesteuerung und
   Reverse-Charge alles ab, was die Bibliothek kann.
-- [ValidXMLExamples/](ValidXMLExamples/) – 137 aus diesen Testfällen erzeugte Rechnungen, alle gegen
+- [ValidXMLExamples/](ValidXMLExamples/) – 142 aus diesen Testfällen erzeugte Rechnungen, alle gegen
   den KoSIT-Validator geprüft (Schema, Schematron, Acceptance).
 - [Tests/FreePascal/](Tests/FreePascal/) – Schreib-Parität und Lese-Roundtrip unter FreePascal gegen
-  dieselben 137 Dateien.
+  dieselben 142 Dateien.
 - [Tests/PdfExtract/](Tests/PdfExtract/) – Test der PDF-Anhangsextraktion unter Delphi und FreePascal.
 - [Tests/ZUGFeRDAdapter/](Tests/ZUGFeRDAdapter/) – Test des optionalen ZUGFeRD-Lesepfads
-  (`ZUGFeRD_Support`, Delphi Win32/Win64): Zahlungsbedingungen, Zahlungsempfänger, Nachkommastellen.
+  (`ZUGFeRD_Support`, Delphi Win32/Win64): Zahlungsbedingungen, Zahlungsempfänger, Nachkommastellen,
+  Mengeneinheiten als Text.
 
 ## Sicherheit und Cyber Resilience Act / Security and Cyber Resilience Act
 

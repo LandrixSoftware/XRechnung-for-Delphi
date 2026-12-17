@@ -278,7 +278,7 @@ type
     //Bibliothek nicht kennt (Unknown), ergeben einen Leerstring - so laesst sich eine
     //fehlende Angabe nicht mehr mit dem ersten Enum-Wert verwechseln.
     class function CodeFromEnum<TEnum>(const _Value : ZUGFeRDNullable<TEnum>) : String;
-    class function UnitCodeFrom(const _Value : ZUGFeRDNullable<TZUGFeRDQuantityCodes>) : TInvoiceUnitCode;
+    class function UnitCodeFrom(const _Value : ZUGFeRDNullable<TZUGFeRDQuantityCodes>; out _CodeText : String) : TInvoiceUnitCode;
     class function TaxCategoryFrom(const _Value : ZUGFeRDNullable<TZUGFeRDTaxCategoryCodes>) : TInvoiceDutyTaxFeeCategoryCode;
     class procedure TransferAddress(_Target : TInvoiceAddress; _Source : TZUGFeRDParty);
     class procedure TransferParty(_Target : TInvoiceAccountingParty; _Source : TZUGFeRDParty;
@@ -2513,9 +2513,10 @@ begin
 end;
 
 class function TZUGFeRDInvoiceAdapter.UnitCodeFrom(
-  const _Value : ZUGFeRDNullable<TZUGFeRDQuantityCodes>) : TInvoiceUnitCode;
+  const _Value : ZUGFeRDNullable<TZUGFeRDQuantityCodes>; out _CodeText : String) : TInvoiceUnitCode;
 begin
-  Result := TXRechnungHelper.InvoiceUnitCodeFromStr(CodeFromEnum<TZUGFeRDQuantityCodes>(_Value));
+  //_CodeText: Code, den TInvoiceUnitCode nicht kennt (siehe TInvoiceLine.UnitCodeText)
+  Result := TXRechnungHelper.InvoiceUnitCodeFromStr(CodeFromEnum<TZUGFeRDQuantityCodes>(_Value),_CodeText);
 end;
 
 class function TZUGFeRDInvoiceAdapter.TaxCategoryFrom(
@@ -2869,7 +2870,7 @@ begin
   _InvoiceLine.Name := _TradeLineItem.Name; //BT-153
   _InvoiceLine.Description := _TradeLineItem.Description; //BT-154
   _InvoiceLine.Quantity := _TradeLineItem.BilledQuantity; //BT-129
-  _InvoiceLine.UnitCode := UnitCodeFrom(_TradeLineItem.UnitCode); //BT-130
+  _InvoiceLine.UnitCode := UnitCodeFrom(_TradeLineItem.UnitCode,_InvoiceLine.UnitCodeText); //BT-130
   _InvoiceLine.SellersItemIdentification := _TradeLineItem.SellerAssignedID; //BT-155
   _InvoiceLine.BuyersItemIdentification := _TradeLineItem.BuyerAssignedID; //BT-156
   if _TradeLineItem.BuyerOrderReferencedDocument <> nil then
@@ -2917,9 +2918,9 @@ begin
   //BT-150 gehoert zur Preiseinheit und hat eine eigene Mengeneinheit; ist sie nicht
   //angegeben, gilt die der abgerechneten Menge.
   if _TradeLineItem.NetUnitCode.HasValue then
-    _InvoiceLine.BaseQuantityUnitCode := UnitCodeFrom(_TradeLineItem.NetUnitCode)
+    _InvoiceLine.BaseQuantityUnitCode := UnitCodeFrom(_TradeLineItem.NetUnitCode,_InvoiceLine.BaseQuantityUnitCodeText)
   else
-    _InvoiceLine.BaseQuantityUnitCode := UnitCodeFrom(_TradeLineItem.UnitCode);
+    _InvoiceLine.BaseQuantityUnitCode := UnitCodeFrom(_TradeLineItem.UnitCode,_InvoiceLine.BaseQuantityUnitCodeText);
   _InvoiceLine.LineAmount := _TradeLineItem.LineTotalAmount.GetValueOrDefault(0); //BT-131
 
   for j := 0 to _TradeLineItem.SpecifiedTradeAllowanceCharges.Count-1 do

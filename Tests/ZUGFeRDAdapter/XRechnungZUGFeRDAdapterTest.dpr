@@ -211,6 +211,29 @@ begin
   end;
 end;
 
+//BT-130/BT-150 ausserhalb von TInvoiceUnitCode (PR #106): E48 und XBX kommen als Text an,
+//der Enum-Wert bleibt iuc_one
+procedure TestUnitCodeText(const _RepoDir, _CaseName, _FileName : String);
+var
+  inv : TInvoice;
+  err : String;
+begin
+  inv := TInvoice.Create;
+  try
+    Expect(_CaseName + ' ' + _FileName, 'laden', TXRechnungInvoiceAdapter.LoadFromFile(inv,
+      _RepoDir + 'ValidXMLExamples' + PathDelim + _FileName, err), err);
+    Expect(_CaseName + ' ' + _FileName, 'zwei Positionen', inv.InvoiceLines.Count = 2, IntToStr(inv.InvoiceLines.Count));
+    if inv.InvoiceLines.Count <> 2 then
+      exit;
+    Expect(_CaseName + ' ' + _FileName, 'BT-130 Pos. 1 = E48', inv.InvoiceLines[0].UnitCodeText = 'E48', inv.InvoiceLines[0].UnitCodeText);
+    Expect(_CaseName + ' ' + _FileName, 'BT-130 Pos. 1 Enum iuc_one', inv.InvoiceLines[0].UnitCode = iuc_one, IntToStr(Ord(inv.InvoiceLines[0].UnitCode)));
+    Expect(_CaseName + ' ' + _FileName, 'BT-150 Pos. 1 = E48', inv.InvoiceLines[0].BaseQuantityUnitCodeText = 'E48', inv.InvoiceLines[0].BaseQuantityUnitCodeText);
+    Expect(_CaseName + ' ' + _FileName, 'BT-130 Pos. 2 = XBX', inv.InvoiceLines[1].UnitCodeText = 'XBX', inv.InvoiceLines[1].UnitCodeText);
+  finally
+    inv.Free;
+  end;
+end;
+
 procedure TestPaymentTerms;
 begin
   //10.11.2026 + 34 Tage = 14.12.2026, also nicht BT-9
@@ -272,6 +295,11 @@ begin
     TestLocationWithoutScheme(IncludeTrailingPathDelimiter(ParamStr(1)), 'O', 'LieferortOhneSchema-ciiextended-25.xml');
     TestLocationWithoutScheme(IncludeTrailingPathDelimiter(ParamStr(1)), 'O', 'LieferortOhneSchema-cii-30x.xml');
     TestLocationWithoutScheme(IncludeTrailingPathDelimiter(ParamStr(1)), 'O', 'LieferortOhneSchema-ubl-30x.xml');
+    //BT-130/BT-150 als Text: ueber den Adapter (EN16931, EXTENDED) und den eigenen Reader (XRechnung CII, UBL)
+    TestUnitCodeText(IncludeTrailingPathDelimiter(ParamStr(1)), 'P', 'MengeneinheitAlsText-ciiEN16931-25.xml');
+    TestUnitCodeText(IncludeTrailingPathDelimiter(ParamStr(1)), 'P', 'MengeneinheitAlsText-ciiextended-25.xml');
+    TestUnitCodeText(IncludeTrailingPathDelimiter(ParamStr(1)), 'P', 'MengeneinheitAlsText-cii-30x.xml');
+    TestUnitCodeText(IncludeTrailingPathDelimiter(ParamStr(1)), 'P', 'MengeneinheitAlsText-ubl-30x.xml');
   except
     on E: Exception do
     begin

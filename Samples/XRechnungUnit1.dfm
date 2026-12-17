@@ -251,7 +251,8 @@ object Form1: TForm1
       'Menge/Preis > 4 Nachkommast.'
       'Zahlungsempfaenger (Factoring)'
       'Lieferort ohne Schema (BT-71)'
-      'Kontakt ohne Tel./E-Mail (ZUGFeRD)')
+      'Kontakt ohne Tel./E-Mail (ZUGFeRD)'
+      'Mengeneinheit als Text (E48)')
     TabOrder = 15
   end
   object cbValidateWithJava: TCheckBox

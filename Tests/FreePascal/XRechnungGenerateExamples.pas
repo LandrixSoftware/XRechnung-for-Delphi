@@ -327,6 +327,14 @@ begin
   Sv(ZUGFeRDExtendedVersion_250,'KontaktVerkaeuferOhneTelefonEmail-ciiextended-25.xml');
   EA; Sv(PeppolBillingVersion_30,'KontaktVerkaeuferOhneTelefonEmail-ubl-peppol.xml');
   inv.Free;
+  inv := TInvoice.Create;
+  TInvoiceTestCases.MengeneinheitAlsText(inv);
+  Sv(XRechnungVersion_30x_UBL,'MengeneinheitAlsText-ubl-30x.xml');
+  Sv(ZUGFeRDEN16931Version_250,'MengeneinheitAlsText-ciiEN16931-25.xml');
+  Sv(ZUGFeRDExtendedVersion_250,'MengeneinheitAlsText-ciiextended-25.xml');
+  Sv(XRechnungVersion_30x_UNCEFACT,'MengeneinheitAlsText-cii-30x.xml');
+  EA; Sv(PeppolBillingVersion_30,'MengeneinheitAlsText-ubl-peppol.xml');
+  inv.Free;
 end;
 
 end.

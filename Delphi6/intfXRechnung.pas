@@ -78,8 +78,12 @@ type
     class function InvoiceTypeCodeFromStr(const _Val : String) : TInvoiceTypeCode;
     class function InvoicePaymentMeansCodeToStr(_Val : TInvoicePaymentMeansCode) : String;
     class function InvoicePaymentMeansCodeFromStr(_Val : String) : TInvoicePaymentMeansCode;
-    class function InvoiceUnitCodeToStr(_Val : TInvoiceUnitCode) : String;   //mehr Konvertierungen in Res\intf.XRechnung.unusedUnits.pas
-    class function InvoiceUnitCodeFromStr(_Val : String) : TInvoiceUnitCode;   //mehr Konvertierungen in Res\intf.XRechnung.unusedUnits.pas
+    class function InvoiceUnitCodeToStr(_Val : TInvoiceUnitCode) : String; overload;   //mehr Konvertierungen in Res\intf.XRechnung.unusedUnits.pas
+    //liefert _CodeText, wenn nicht leer, sonst den Code zu _Val (siehe TInvoiceLine.UnitCodeText)
+    class function InvoiceUnitCodeToStr(_Val : TInvoiceUnitCode; const _CodeText : String) : String; overload;
+    class function InvoiceUnitCodeFromStr(_Val : String) : TInvoiceUnitCode; overload;   //mehr Konvertierungen in Res\intf.XRechnung.unusedUnits.pas
+    //liefert in _CodeText zusaetzlich den Code, wenn TInvoiceUnitCode ihn nicht kennt, sonst leer
+    class function InvoiceUnitCodeFromStr(_Val : String; out _CodeText : String) : TInvoiceUnitCode; overload;
     class function InvoiceAllowanceOrChargeIdentCodeToStr(_Val : TInvoiceAllowanceOrChargeIdentCode) : String;
     class function InvoiceAllowanceOrChargeIdentCodeFromStr(_Val : String) : TInvoiceAllowanceOrChargeIdentCode;
     class function InvoiceSpecialServiceDescriptionCodeToStr(_Val : TInvoiceSpecialServiceDescriptionCode) : String;
@@ -1759,6 +1763,23 @@ begin
     iuc_hectare : Result := 'H18'; //Quadrathektometer = Hektar; HAR lehnt die Factur-X-Codeliste ab
     iuc_sack : Result := 'XSA';
   end;
+end;
+
+class function TXRechnungHelper.InvoiceUnitCodeToStr(_Val: TInvoiceUnitCode; const _CodeText: String): String;
+begin
+  if _CodeText <> '' then
+    Result := _CodeText
+  else
+    Result := InvoiceUnitCodeToStr(_Val);
+end;
+
+class function TXRechnungHelper.InvoiceUnitCodeFromStr(_Val: String; out _CodeText: String): TInvoiceUnitCode;
+begin
+  Result := InvoiceUnitCodeFromStr(_Val);
+  _CodeText := '';
+  //iuc_one ist auch das Ergebnis fuer jeden Code, den TInvoiceUnitCode nicht kennt
+  if (Result = iuc_one) and not SameText(Trim(_Val),'C62') then
+    _CodeText := Trim(_Val);
 end;
 
 class function TXRechnungHelper.PercentageFromStr(_Val: String): double;

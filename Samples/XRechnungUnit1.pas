@@ -610,6 +610,20 @@ begin
   TXRechnungInvoiceAdapter.SaveToFile(inv,PeppolBillingVersion_30,ValidXMLExamplesPath+'KontaktVerkaeuferOhneTelefonEmail-ubl-peppol.xml');
   inv.Free;
 
+  //BT-130/BT-150 Mengeneinheiten ausserhalb von TInvoiceUnitCode (E48, XBX)
+  inv := TInvoice.Create;
+  TInvoiceTestCases.MengeneinheitAlsText(inv);
+  TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UBL,ValidXMLExamplesPath+'MengeneinheitAlsText-ubl-30x.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDEN16931Version_250,ValidXMLExamplesPath+'MengeneinheitAlsText-ciiEN16931-25.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,ZUGFeRDExtendedVersion_250,ValidXMLExamplesPath+'MengeneinheitAlsText-ciiextended-25.xml');
+  TXRechnungInvoiceAdapter.SaveToFile(inv,XRechnungVersion_30x_UNCEFACT,ValidXMLExamplesPath+'MengeneinheitAlsText-cii-30x.xml');
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyer := '4000001000012';
+  inv.AccountingSupplierParty.ElectronicAddressSellerBuyerSchemeID := '0088';
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyer := 'FR23342';
+  inv.AccountingCustomerParty.ElectronicAddressSellerBuyerSchemeID := '0002';
+  TXRechnungInvoiceAdapter.SaveToFile(inv,PeppolBillingVersion_30,ValidXMLExamplesPath+'MengeneinheitAlsText-ubl-peppol.xml');
+  inv.Free;
+
   {$IFDEF USE_Valitool}
   Memo3.Clear;
 
@@ -990,6 +1004,8 @@ begin
       29: TInvoiceTestCases.LieferortOhneSchema(inv);
       //BG-6 ohne Telefon und E-Mail (nur ZUGFeRD und Peppol gueltig)
       30: TInvoiceTestCases.KontaktVerkaeuferOhneTelefonEmail(inv);
+      //BT-130/BT-150 Mengeneinheiten ausserhalb von TInvoiceUnitCode
+      31: TInvoiceTestCases.MengeneinheitAlsText(inv);
       else ShowMessage('Hat einer was vergessen!');
     end;
 

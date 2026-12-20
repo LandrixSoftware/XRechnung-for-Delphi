@@ -6,6 +6,15 @@ Elektronische Rechnungen **schreiben und lesen** – in Delphi und FreePascal, o
 Auch die in ein ZUGFeRD-/Factur-X-PDF eingebettete Rechnung holt die Bibliothek selbst heraus, ohne
 Mustang, PDFtk oder Java.
 
+> **Nachfolgebibliothek:** [EInvoice-for-Pascal](https://github.com/LandrixSoftware/EInvoice-for-Pascal)
+> vereint XRechnung, ZUGFeRD / Factur-X und Peppol BIS Billing in einer Bibliothek für Delphi 6 bis 13 und
+> Free Pascal und prüft Rechnungen ohne Java gegen die KoSIT-Konfigurationen. XRechnung-for-Delphi bleibt
+> verfügbar und wird gepflegt; der Umstieg ist im
+> [Leitfaden](https://github.com/LandrixSoftware/EInvoice-for-Pascal/blob/main/docs/de/compat-xrechnung.md)
+> beschrieben, bestehender Code läuft über eine Kompatibilitäts-Unit weiter.
+> *Successor library: EInvoice-for-Pascal; this library stays available and maintained
+> ([migration guide](https://github.com/LandrixSoftware/EInvoice-for-Pascal/blob/main/docs/compat-xrechnung.md)).*
+
 ## Formate und Versionen
 
 | Format | schreiben | lesen |

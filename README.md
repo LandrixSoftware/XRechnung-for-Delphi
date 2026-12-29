@@ -386,7 +386,7 @@ library or the application.
 - [xeinkauf.de – XRechnung-Versionen und Bundles](https://xeinkauf.de/xrechnung/versionen-und-bundles/)
 - [KoSIT auf GitHub – Validator, Konfiguration, Visualisierung](https://github.com/itplr-kosit)
 - [GEFEG-Profilbrowser – CII / Factur-X](https://portal3.gefeg.com/invoice/tthome/index/617afdc4-623f-44e0-a05b-5b878840e508)
-- Online validieren: [ecosio](https://ecosio.com/de/peppol-und-xml-dokumente-online-validieren/) · [portinvoice](https://www.portinvoice.com/) · [valitool](https://valitool.org/)
+- Online validieren: [ecosio](https://ecosio.com/de/peppol-und-xml-dokumente-online-validieren/) · [portinvoice](https://www.portinvoice.com/) · [valitool](https://valitool.org/) · [XML Invoice Converter](https://xmlinvoiceconverter.com/de/xrechnung-validator/)
 
 ## Lizenz / License
 
